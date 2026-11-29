@@ -33,14 +33,14 @@
 			<a href="latag.html">LATAG</a>
 			<a href="about.html" data-i18n="navAbout">ABOUT</a>
 			<a href="index.html#contact" data-i18n="navContact">CONTACT</a>
+			<button class="cart-toggle" type="button" aria-label="Open shopping cart">
+				<svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5"></path>
+				</svg>
+				<span aria-hidden="true">CART</span>
+				<span class="cart-count" aria-live="polite">0</span>
+			</button>
 		</nav>
-		<button class="cart-toggle" type="button" aria-label="Open shopping cart">
-			<svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-				<circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5"></path>
-			</svg>
-			<span aria-hidden="true">CART</span>
-			<span class="cart-count" aria-live="polite">0</span>
-		</button>
 	</header>
 
 		<main>
@@ -59,116 +59,13 @@
 			</div>
 
 			<nav class="shop-subnav" aria-label="Shop category navigation">
-				<button class="shop-subnav-button is-active" type="button" data-collection="stickers" aria-pressed="true">Stickers</button>
+				<button class="shop-subnav-button is-active" type="button" data-collection="all" aria-pressed="true">All Items</button>
+				<button class="shop-subnav-button" type="button" data-collection="stickers" aria-pressed="false">Stickers</button>
 				<button class="shop-subnav-button" type="button" data-collection="special" aria-pressed="false">Special Products / Services</button>
 			</nav>
 
 			<div class="shop-layout">
 			<div class="product-container">
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/1.jpg" alt="Product 1">
-					</div>
-					<div class="product-info">
-						<h2>College Of Science</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="37.5" data-original-price="50" data-discount="25" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/arts 5.jpg" alt="Arts product">
-					</div>
-					<div class="product-info">
-						<h2>College Of Arts</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/BA 3.jpg" alt="BA 3 product">
-					</div>
-					<div class="product-info">
-						<h2>College Of Business Administration</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/educ 9.jpg" alt="Education product">
-					</div>
-					<div class="product-info">
-						<h2>College Of Education</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="37.5" data-original-price="50" data-discount="25" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/engr 10.jpg" alt="Engineering product">
-					</div>
-					<div class="product-info">
-						<h2>College Of Engineering</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20" data-bestseller="true">
-					<div class="product-image">
-						<img src="images/IT 4.jpg" alt="Information technology product">
-						<span class="bestseller-ribbon">BEST SELLER</span>
-					</div>
-					<div class="product-info">
-						<h2>College Of Information Technology</h2>
-					
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="37.5" data-original-price="50" data-discount="25" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/item2.jpg" alt="Product 2">
-					</div>
-					<div class="product-info">
-
-						<h2>College Of Communication</h2>
-
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20" data-bestseller="true">
-					<div class="product-image">
-						<img src="images/pubad 11.jpg" alt="Public administration product">
-						<span class="bestseller-ribbon">BEST SELLER</span>
-					</div>
-					<div class="product-info">
-						<h2>College Of Public Administration</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="images/social science 7.jpg" alt="Social science product">
-					</div>
-					<div class="product-info">
-						<h2>College Of Social Science</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="stickers" data-price="50" data-available="true" data-stock="20">
-					<div class="product-image">
-						<img src="tourism 8.jpg" alt="Tourism product copy">
-					</div>
-					<div class="product-info">
-						<h2>College Of Tourism</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
 				<article class="product-card coming-soon-card" data-collection="stickers" data-coming-soon="true" data-available="false" data-stock="0">
 					<div class="product-image">
 						<div class="coming-soon-sticker" aria-label="More courses coming soon">
@@ -181,65 +78,8 @@
 						<h2>More Program</h2>
 					</div>
 				</article>
-
-				<article class="product-card" data-collection="special" data-price="150" data-available="false" data-stock="0" hidden>
-					<div class="product-image">
-						<img src="images/birthday.jpg" alt="Birthday items">
-					</div>
-					<div class="product-info">
-						<p class="product-label">SPECIAL PRODUCT</p>
-						<h2>Birthday Items</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="special" data-price="100" data-available="false" data-stock="0" hidden>
-					<div class="product-image">
-						<img src="images/INVITAtion.jpg" alt="Invitation cards">
-					</div>
-					<div class="product-info">
-						<p class="product-label">SPECIAL PRODUCT</p>
-						<h2>Invitation Cards</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="special" data-price="250" data-available="false" data-stock="0" hidden>
-					<div class="product-image">
-						<img src="create design 2.jpg" alt="Custom design service">
-					</div>
-					<div class="product-info">
-						<p class="product-label">SERVICE</p>
-						<h2>Custom Designs</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
-
-				<article class="product-card" data-collection="special" data-price="200" data-available="false" data-stock="0" hidden>
-					<div class="product-image">
-						<img src="personalized order.jpg" alt="Personalized order service">
-					</div>
-					<div class="product-info">
-						<p class="product-label">SERVICE</p>
-						<h2>Personalized Orders</h2>
-						<button class="product-button" type="button">VIEW ITEM</button>
-					</div>
-				</article>
 			</div>
 			<p class="search-empty" hidden>No products match your search in this category.</p>
-			<aside class="order-history" aria-labelledby="order-history-title">
-				<div class="order-history-heading">
-					<div>
-						<p class="product-label">YOUR ACCOUNT</p>
-						<h2 id="order-history-title">Order history</h2>
-					</div>
-					<span class="order-history-count" aria-label="Saved orders">0</span>
-				</div>
-				<p class="order-history-empty">Your placed orders will appear here.</p>
-				<ul class="order-history-list" aria-live="polite"></ul>
-		
-				<p class="order-history-note">Order history is saved in this browser on this device.</p>
-			</aside>
 			</div>
 		</section>
 	<dialog class="item-dialog" aria-labelledby="dialog-title">
@@ -266,7 +106,7 @@
 		<ul class="cart-items"></ul>
 		<div class="cart-summary"><span>Total</span><strong class="cart-total">₱0</strong></div>
 		<button class="checkout-open" type="button" disabled>CHECKOUT</button>
-		<p class="cart-storage-note">Checkout saves an order request on this device. No payment is processed.</p>
+		<p class="cart-storage-note">Checkout sends an order request to Pera-Paraan. No payment is processed.</p>
 	</dialog>
 	<dialog class="checkout-dialog" aria-labelledby="checkout-title">
 		<button class="checkout-close" type="button" aria-label="Close checkout">&times;</button>

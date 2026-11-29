@@ -15,7 +15,6 @@
 * { box-sizing: border-box; }
 
 body {
-    min-width: 320px;
     min-height: 100vh;
     margin: 0;
     background: var(--latag-pink-bg);
@@ -348,8 +347,6 @@ a { color: inherit; text-decoration: none; }
 .latag-footer a { color: var(--latag-pink-dark); font-weight: 700; }
 
 @media (max-width: 740px) {
-    .header { justify-content: space-between; }
-    .header .navbar { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
     .latag-main { width: calc(100% - 10px); padding-top: 4px; }
     .latag-photo-frame { width: 100%; }
     .latag-hotspot { min-width: 30px; min-height: 38px; }
