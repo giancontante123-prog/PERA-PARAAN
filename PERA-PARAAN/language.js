@@ -12,15 +12,13 @@ const languageCopy = {
         termsProductsTitle: '1. Products and availability',
         termsProducts: 'Product photos and descriptions are provided to help you choose. Small variations in color, print, or finish may occur. Items marked unavailable or coming soon cannot be added to an order. Prices and stock may change, and an order is subject to confirmation by Pera-Paraan.',
         termsOrdersTitle: '2. Order requests and payment',
-        termsOrders: 'Submitting checkout sends your name, contact details, selected items, and fulfillment details to Pera-Paraan and records an order request in the shop database. It does not charge a payment method or confirm a sale. Contact Pera-Paraan directly to confirm availability, final price, payment method, and order acceptance. Do not submit sensitive payment information through this website.',
+        termsOrders: 'Submitting checkout on this website records an order request in your current browser. It does not send your request to the seller, reserve inventory, charge a payment method, or confirm a sale. Contact Pera-Paraan directly to confirm availability, final price, payment method, and order acceptance. Do not submit sensitive payment information through this website.',
         termsFulfillmentTitle: '3. Pickup, delivery, and timing',
-        termsFulfillment: 'Pickup at PUP Lagoon and any delivery arrangements must be confirmed directly with the seller. Delivery coverage, fees, and estimated dates depend on the agreed arrangement. Custom products may need additional preparation time; we will confirm timing before accepting a custom request.',
-        termsCustomTitle: '4. Custom designs',
-        termsCustom: 'Please provide accurate spelling, names, dates, and other details for personalized work. We may contact you to approve a design or clarify a request before production. Once a custom design has been approved or production has begun, changes may not be possible.',
-        termsCancelTitle: '5. Cancellations and concerns',
-        termsCancel: 'Contact us as soon as possible if you need to change or cancel a request. Cancellation, replacement, or refund arrangements are reviewed individually and confirmed directly with the seller, especially for personalized items or products already prepared.',
-        termsDataTitle: '6. Website and local data',
-        termsData: 'Checkout details are stored in the shop computer’s SQLite database and can be viewed on its local, unlinked dashboard. The dashboard has no login, so it must only be run on a computer you control and must not be exposed to a network. This site does not process payments. No customer account is created.'
+        termsFulfillment: 'Pickup at PUP Lagoon and any delivery arrangements must be confirmed directly with the seller. Delivery coverage, fees, and estimated dates depend on the agreed arrangement. Special products may need additional preparation time; confirm timing directly with Pera-Paraan.',
+        termsCancelTitle: '4. Cancellations and concerns',
+        termsCancel: 'Contact us as soon as possible if you need to change or cancel a request. Cancellation, replacement, or refund arrangements are reviewed individually and confirmed directly with the seller.',
+        termsDataTitle: '5. Website and local data',
+        termsData: 'The cart is stored in local browser storage on the device you use. Clearing browser data or switching devices may remove it. Checkout displays an order confirmation for the current visit only; order history is not saved, checkout details are not sent to a server, and no payment is processed. Contact the seller directly to place and confirm an actual order.'
     },
     tl: {
         navHome: 'HOME',
@@ -35,15 +33,13 @@ const languageCopy = {
         termsProductsTitle: '1. Mga produkto at availability',
         termsProducts: 'Nasa mga larawan at paglalarawan ng produkto ang gabay sa pagpili. Maaaring magkaroon ng kaunting pagkakaiba sa kulay, print, o finish. Hindi maaaring idagdag sa order ang mga produktong walang stock o paparating pa lamang. Maaaring magbago ang presyo at stock; kailangan munang kumpirmahin ng Pera-Paraan ang bawat order.',
         termsOrdersTitle: '2. Kahilingan sa order at bayad',
-        termsOrders: 'Ipinapadala ng checkout ang iyong pangalan, contact details, mga piniling produkto, at detalye ng pagtanggap sa Pera-Paraan at itinatala ang kahilingan sa database ng tindahan. Hindi ito naniningil o nagkukumpirma ng bentahan. Direktang kontakin ang Pera-Paraan upang kumpirmahin ang availability, pinal na presyo, paraan ng bayad, at pagtanggap sa order. Huwag ilagay dito ang sensitibong impormasyon sa pagbabayad.',
+        termsOrders: 'Itinatala lamang ng checkout sa website na ito ang kahilingan sa order sa browser na ginagamit mo. Hindi ito ipinapadala sa nagbebenta, nagrereserba ng stock, naniningil, o nagkukumpirma ng bentahan. Direktang kontakin ang Pera-Paraan upang kumpirmahin ang availability, pinal na presyo, paraan ng bayad, at pagtanggap sa order. Huwag ilagay dito ang sensitibong impormasyon sa pagbabayad.',
         termsFulfillmentTitle: '3. Pickup, delivery, at oras',
-        termsFulfillment: 'Kailangang direktang kumpirmahin sa nagbebenta ang pickup sa PUP Lagoon at anumang delivery. Nakadepende sa napagkasunduan ang sakop, bayad, at tinatayang petsa ng delivery. Maaaring mangailangan ng dagdag na oras ang mga custom na produkto; kukumpirmahin muna namin ang iskedyul bago tanggapin ang kahilingan.',
-        termsCustomTitle: '4. Mga custom na disenyo',
-        termsCustom: 'Tiyaking tama ang baybay ng mga pangalan, petsa, at iba pang detalye para sa personalized na produkto. Maaari kaming makipag-ugnayan upang ipaapruba ang disenyo o linawin ang kahilingan bago ito gawin. Maaaring hindi na mabago ang disenyo kapag naaprubahan na o nasimulan na ang paggawa.',
-        termsCancelTitle: '5. Pagkansela at mga alalahanin',
-        termsCancel: 'Makipag-ugnayan sa amin sa lalong madaling panahon kung nais baguhin o kanselahin ang kahilingan. Isa-isang sinusuri at direktang pinagkakasunduan sa nagbebenta ang pagkansela, pagpapalit, o refund, lalo na para sa personalized o naihandang produkto.',
-        termsDataTitle: '6. Website at lokal na datos',
-        termsData: 'Nakaimbak ang checkout details sa SQLite database ng computer ng tindahan at makikita ito sa lokal at walang-link na dashboard. Walang login ang dashboard kaya dapat lamang itong patakbuhin sa computer na kontrolado mo at hindi dapat ilantad sa network. Hindi nagpoproseso ng bayad ang website. Walang customer account na ginagawa.'
+        termsFulfillment: 'Kailangang direktang kumpirmahin sa nagbebenta ang pickup sa PUP Lagoon at anumang delivery. Nakadepende sa napagkasunduan ang sakop, bayad, at tinatayang petsa ng delivery. Maaaring mangailangan ng dagdag na oras ang mga espesyal na produkto; direktang kumpirmahin ang iskedyul sa Pera-Paraan.',
+        termsCancelTitle: '4. Pagkansela at mga alalahanin',
+        termsCancel: 'Makipag-ugnayan sa amin sa lalong madaling panahon kung nais baguhin o kanselahin ang kahilingan. Isa-isang sinusuri at direktang pinagkakasunduan sa nagbebenta ang pagkansela, pagpapalit, o refund.',
+        termsDataTitle: '5. Website at lokal na datos',
+        termsData: 'Nakaimbak ang cart sa lokal na storage ng browser sa device na ginagamit mo. Maaaring mabura ito kapag nilinis ang browser data o nagpalit ng device. Ipinapakita lamang ng checkout ang kumpirmasyon para sa kasalukuyang pagbisita; hindi sine-save ang history ng order, hindi ipinapadala ang checkout details sa server, at walang pinoprosesong bayad. Direktang kontakin ang nagbebenta upang maglagay at magkumpirma ng aktuwal na order.'
     }
 };
 

@@ -1,77 +1,3 @@
-async function startShop() {
-	const cardsHost = document.querySelector('.product-container');
-	if (!cardsHost) return;
-
-	let apiProducts;
-	try {
-		const response = await fetch('/api/products');
-		if (!response.ok) throw new Error(`Product API returned ${response.status}.`);
-		const payload = await response.json();
-		if (!Array.isArray(payload.products)) throw new Error('Product API returned an invalid list.');
-		apiProducts = payload.products;
-	} catch (error) {
-		console.error('Could not load products from Flask.', error);
-		const results = document.querySelector('#shop-results');
-		if (results) results.textContent = 'Products could not load. Start the Flask app and open this page through http://127.0.0.1:5000/ITEMS.HTML.';
-		return;
-	}
-
-	const comingSoonCard = cardsHost.querySelector('[data-coming-soon="true"]');
-	function createProductCard(product) {
-		const card = document.createElement('article');
-		card.className = 'product-card';
-		card.dataset.productId = product.id;
-		card.dataset.collection = product.category;
-		card.dataset.price = String(product.price);
-		card.dataset.originalPrice = String(product.originalPrice);
-		card.dataset.discount = String(product.discount);
-		card.dataset.available = String(product.available);
-		card.dataset.stock = String(product.stock);
-		card.dataset.bestSeller = String(product.bestSeller);
-
-		const imageContainer = document.createElement('div');
-		imageContainer.className = 'product-image';
-		const image = document.createElement('img');
-		image.src = product.image;
-		image.alt = product.name;
-		imageContainer.append(image);
-		if (product.bestSeller) {
-			const ribbon = document.createElement('span');
-			ribbon.className = 'bestseller-ribbon';
-			ribbon.textContent = 'BEST SELLER';
-			imageContainer.append(ribbon);
-		}
-
-		const info = document.createElement('div');
-		info.className = 'product-info';
-		if (product.category === 'special') {
-			const label = document.createElement('p');
-			label.className = 'product-label';
-			label.textContent = ['custom-designs', 'personalized-orders'].includes(product.id)
-				? 'SERVICE'
-				: 'SPECIAL PRODUCT';
-			info.append(label);
-		}
-		const heading = document.createElement('h2');
-		heading.textContent = product.name;
-		info.append(heading);
-		if (product.available) {
-			const button = document.createElement('button');
-			button.className = 'product-button';
-			button.type = 'button';
-			button.textContent = 'VIEW ITEM';
-			info.append(button);
-		}
-
-		card.append(imageContainer, info);
-		return card;
-	}
-
-	cardsHost.replaceChildren(
-		...apiProducts.map(createProductCard),
-		...(comingSoonCard ? [comingSoonCard] : [])
-	);
-
 const shopDropdown = document.querySelector('.nav-dropdown');
 const shopDropdownButton = document.querySelector('.nav-dropbtn');
 
@@ -90,12 +16,97 @@ if (shopDropdown && shopDropdownButton) {
 		}
 	});
 }
+
+const productCatalog = [
+	{ name: 'College Of Science', image: 'images/1.jpg', alt: 'College of Science sticker design', collection: 'stickers', price: 50, stock: 20, available: true },
+	{ name: 'College Of Arts', image: 'images/arts 5.jpg', alt: 'College of Arts sticker design', collection: 'stickers', price: 37.5, originalPrice: 50, discount: 25, stock: 20, available: true },
+	{ name: 'College Of Business Administration', image: 'images/BA 3.jpg', alt: 'College of Business Administration sticker design', collection: 'stickers', price: 50, stock: 20, available: true },
+	{ name: 'College Of Education', image: 'images/educ 9.jpg', alt: 'College of Education sticker design', collection: 'stickers', price: 50, stock: 20, available: true },
+	{ name: 'College Of Engineering', image: 'images/engr 10.jpg', alt: 'College of Engineering sticker design', collection: 'stickers', price: 37.5, originalPrice: 50, discount: 25, stock: 20, available: true },
+	{ name: 'College Of Information Technology', image: 'images/IT 4.jpg', alt: 'College of Information Technology sticker design', collection: 'stickers', price: 50, stock: 20, available: true, bestseller: true },
+	{ name: 'College Of Communication', image: 'images/item2.jpg', alt: 'College of Communication sticker design', collection: 'stickers', price: 37.5, originalPrice: 50, discount: 25, stock: 20, available: true },
+	{ name: 'College Of Public Administration', image: 'images/pubad 11.jpg', alt: 'College of Public Administration sticker design', collection: 'stickers', price: 50, stock: 20, available: true, bestseller: true },
+	{ name: 'College Of Social Science', image: 'images/social science 7.jpg', alt: 'College of Social Science sticker design', collection: 'stickers', price: 50, stock: 20, available: true },
+	{ name: 'College Of Tourism', image: 'tourism 8.jpg', alt: 'College of Tourism sticker design', collection: 'stickers', price: 50, stock: 20, available: true },
+	{ name: 'More Program', collection: 'stickers', comingSoon: true, available: false, stock: 0 },
+	{ name: 'Birthday Items', image: 'images/birthday.jpg', alt: 'Birthday items', collection: 'special', label: 'SPECIAL PRODUCT', price: 150, available: false, stock: 0 },
+	{ name: 'Invitation Cards', image: 'images/INVITAtion.jpg', alt: 'Invitation cards', collection: 'special', label: 'SPECIAL PRODUCT', price: 100, available: false, stock: 0 }
+];
+
+const productContainer = document.querySelector('.product-container');
+
+function createProductCard(product) {
+	const card = document.createElement('article');
+	card.className = product.comingSoon ? 'product-card coming-soon-card' : 'product-card';
+	card.dataset.collection = product.collection;
+	card.dataset.available = String(product.available);
+	card.dataset.stock = String(product.stock);
+	if (product.price !== undefined) card.dataset.price = String(product.price);
+	if (product.originalPrice !== undefined) card.dataset.originalPrice = String(product.originalPrice);
+	if (product.discount !== undefined) card.dataset.discount = String(product.discount);
+	if (product.bestseller) card.dataset.bestseller = 'true';
+	if (product.comingSoon) card.dataset.comingSoon = 'true';
+
+	const imageContainer = document.createElement('div');
+	imageContainer.className = 'product-image';
+	if (product.image) {
+		const image = document.createElement('img');
+		image.src = product.image;
+		image.alt = product.alt;
+		image.loading = 'lazy';
+		imageContainer.append(image);
+	}
+	if (product.bestseller) {
+		const ribbon = document.createElement('span');
+		ribbon.className = 'bestseller-ribbon';
+		ribbon.textContent = 'BEST SELLER';
+		imageContainer.append(ribbon);
+	}
+	if (product.comingSoon) {
+		const sticker = document.createElement('div');
+		sticker.className = 'coming-soon-sticker';
+		sticker.setAttribute('aria-label', 'More courses coming soon');
+		const label = document.createElement('span');
+		label.textContent = 'MORE PROGRAM';
+		const status = document.createElement('strong');
+		status.textContent = 'COMING SOON';
+		sticker.append(label, status);
+		imageContainer.append(sticker);
+	}
+	card.append(imageContainer);
+
+	const info = document.createElement('div');
+	info.className = 'product-info';
+	if (product.label) {
+		const label = document.createElement('p');
+		label.className = 'product-label';
+		label.textContent = product.label;
+		info.append(label);
+	}
+	const title = document.createElement('h2');
+	title.textContent = product.name;
+	info.append(title);
+	if (!product.comingSoon) {
+		const button = document.createElement('button');
+		button.className = 'product-button';
+		button.type = 'button';
+		button.textContent = 'VIEW ITEM';
+		info.append(button);
+	}
+	card.append(info);
+	return card;
+}
+
+if (productContainer) {
+	productCatalog.forEach((product) => productContainer.append(createProductCard(product)));
+}
+
 	const collectionButtons = document.querySelectorAll('.shop-subnav-button');
 	const productCards = document.querySelectorAll('.product-card');
 	const productSearch = document.querySelector('#product-search');
 	const searchEmpty = document.querySelector('.search-empty');
 	const searchResults = document.querySelector('#shop-results');
-	let activeCollection = 'all';
+	let activeCollection = 'stickers';
 
 	function renderProducts() {
 		const query = productSearch?.value.trim().toLocaleLowerCase() || '';
@@ -103,7 +114,7 @@ if (shopDropdown && shopDropdownButton) {
 
 		productCards.forEach((card) => {
 			const name = card.querySelector('h2').textContent.trim().toLocaleLowerCase();
-			const matches = (activeCollection === 'all' || card.dataset.collection === activeCollection) && name.includes(query);
+			const matches = card.dataset.collection === activeCollection && name.includes(query);
 			card.hidden = !matches;
 			if (matches) visibleCount += 1;
 		});
@@ -138,7 +149,10 @@ if (shopDropdown && shopDropdownButton) {
 
 	const queryCategory = new URLSearchParams(window.location.search).get('category');
 	const hashCategory = window.location.hash.replace('#', '');
-	const initialCollection = queryCategory || hashCategory || 'all';
+	const requestedCollection = queryCategory || hashCategory;
+	const initialCollection = [...collectionButtons].some((button) => button.dataset.collection === requestedCollection)
+		? requestedCollection
+		: 'stickers';
 
 	if (collectionButtons.length && productCards.length) {
 		setCollection(initialCollection);
@@ -178,6 +192,13 @@ if (shopDropdown && shopDropdownButton) {
 	const checkoutCloseButton = document.querySelector('.checkout-close');
 	const checkoutForm = document.querySelector('.checkout-form');
 	const checkoutTotal = document.querySelector('.checkout-total-value');
+	const confirmationDialog = document.querySelector('.order-confirmation-dialog');
+	const confirmationCloseButton = document.querySelector('.confirmation-close');
+	const confirmationDoneButton = document.querySelector('.confirmation-done');
+	const confirmationCustomer = document.querySelector('.confirmation-customer');
+	const confirmationOrderId = document.querySelector('.confirmation-order-id');
+	const confirmationItems = document.querySelector('.confirmation-items');
+	const confirmationTotal = document.querySelector('.confirmation-total strong');
 	const fulfillmentSelect = document.querySelector('#fulfillment');
 	const pickupDetails = document.querySelector('.pickup-details');
 	const pickupDate = document.querySelector('#pickup-date');
@@ -192,46 +213,64 @@ if (shopDropdown && shopDropdownButton) {
 	let selectedProduct = null;
 	let cart = [];
 	const products = new Map();
-	const productDataByName = new Map(apiProducts.map((product) => [product.name, product]));
 	let noticeTimeout;
+	let storageReadFailed = false;
+	let orderHistoryRemovalFailed = false;
 
-	try {
-		cart = JSON.parse(localStorage.getItem('pera-paraan-cart') || '[]');
-		if (!Array.isArray(cart)) cart = [];
-	} catch {
-		cart = [];
+	function readStoredCart() {
+		try {
+			const storedValue = localStorage.getItem('pera-paraan-cart');
+			if (storedValue === null) return [];
+			const parsedValue = JSON.parse(storedValue);
+			if (Array.isArray(parsedValue)) return parsedValue;
+			throw new TypeError('The saved cart is not an array.');
+		} catch (error) {
+			storageReadFailed = true;
+			console.error('Unable to read the cart from browser storage.', error);
+			return [];
+		}
 	}
+	cart = readStoredCart();
+	try {
+		localStorage.removeItem('pera-paraan-orders');
+	} catch (error) {
+		orderHistoryRemovalFailed = true;
+		console.error('Unable to remove old order history from browser storage.', error);
+	}
+
 	document.querySelectorAll('.product-card').forEach((card) => {
 		const name = card.querySelector('h2').textContent.trim();
-		const apiProduct = productDataByName.get(name);
-		if (!apiProduct) return;
 		products.set(name, {
-			id: apiProduct.id,
 			name,
-			price: Number(apiProduct.price),
-			originalPrice: Number(apiProduct.originalPrice),
-			discount: Number(apiProduct.discount),
-			available: apiProduct.available,
-			stock: Number(apiProduct.stock),
-			collection: apiProduct.category,
+			price: Number(card.dataset.price || 0),
+			originalPrice: Number(card.dataset.originalPrice || card.dataset.price),
+			discount: Number(card.dataset.discount || 0),
+			available: card.dataset.available === 'true',
+			stock: Number(card.dataset.stock || 0),
+			collection: card.dataset.collection,
 			card
 		});
 	});
 
-	const productContainer = document.querySelector('.product-container');
 	if (productContainer) {
 		[...productCards]
 			.sort((first, second) => Number(second.dataset.bestseller === 'true') - Number(first.dataset.bestseller === 'true'))
 			.forEach((card) => productContainer.append(card));
 	}
 
-	cart = cart.filter((item) => {
+	const storedCart = cart;
+	cart = storedCart.filter((item) => {
+		if (!item || typeof item.name !== 'string') return false;
 		const product = products.get(item.name);
 		return product && product.available && Number.isFinite(item.quantity) && item.quantity > 0;
 	}).map((item) => {
 		const product = products.get(item.name);
 		return { name: product.name, price: product.price, quantity: Math.min(Math.floor(item.quantity), product.stock) };
 	}).filter((item) => item.quantity > 0);
+	if (cart.length !== storedCart.length) {
+		storageReadFailed = true;
+		console.warn('Some invalid or unavailable saved cart items were ignored.');
+	}
 
 	function quantityInCart(productName) {
 		return cart.find((item) => item.name === productName)?.quantity || 0;
@@ -251,6 +290,22 @@ if (shopDropdown && shopDropdownButton) {
 		noticeTimeout = setTimeout(() => {
 			cartNotice.hidden = true;
 		}, 2800);
+	}
+
+	function showOrderConfirmation(order) {
+		if (!confirmationDialog || !confirmationCustomer || !confirmationOrderId || !confirmationItems || !confirmationTotal) return;
+		if (cartNotice) cartNotice.hidden = true;
+		clearTimeout(noticeTimeout);
+		confirmationCustomer.textContent = order.customerName;
+		confirmationOrderId.textContent = order.id;
+		confirmationItems.replaceChildren();
+		order.items.forEach((item) => {
+			const entry = document.createElement('li');
+			entry.textContent = `${item.quantity} × ${item.name} — ${currency.format(item.price * item.quantity)}`;
+			confirmationItems.append(entry);
+		});
+		confirmationTotal.textContent = currency.format(order.total);
+		confirmationDialog.showModal();
 	}
 
 	function updatePickupFields() {
@@ -349,7 +404,12 @@ if (shopDropdown && shopDropdownButton) {
 	}
 
 	function persistCart() {
-		localStorage.setItem('pera-paraan-cart', JSON.stringify(cart));
+		try {
+			localStorage.setItem('pera-paraan-cart', JSON.stringify(cart));
+		} catch (error) {
+			console.error('Unable to save the cart in browser storage.', error);
+			showCartNotice('Browser storage is unavailable or full. Your cart will not be saved after this visit.', true);
+		}
 		renderCart();
 	}
 
@@ -420,7 +480,7 @@ if (shopDropdown && shopDropdownButton) {
 					dialogImage.alt = image.alt;
 				}
 				dialogTitle.textContent = productName;
-				if (dialogCollection) dialogCollection.textContent = product.collection === 'special' ? 'Special product / service' : 'Course sticker';
+				if (dialogCollection) dialogCollection.textContent = product.collection === 'special' ? 'Special product' : 'Course sticker';
 				if (dialogDiscount) {
 					dialogDiscount.hidden = product.discount <= 0;
 					dialogDiscount.textContent = product.discount > 0 ? `${product.discount}% OFF` : '';
@@ -522,8 +582,16 @@ if (shopDropdown && shopDropdownButton) {
 		});
 	}
 
+	if (confirmationDialog) {
+		confirmationCloseButton?.addEventListener('click', () => confirmationDialog.close());
+		confirmationDoneButton?.addEventListener('click', () => confirmationDialog.close());
+		confirmationDialog.addEventListener('click', (event) => {
+			if (event.target === confirmationDialog) confirmationDialog.close();
+		});
+	}
+
 	if (checkoutForm && checkoutDialog) {
-		checkoutForm.addEventListener('submit', async (event) => {
+		checkoutForm.addEventListener('submit', (event) => {
 			event.preventDefault();
 			if (!cart.length) return;
 			const formData = new FormData(checkoutForm);
@@ -535,53 +603,35 @@ if (shopDropdown && shopDropdownButton) {
 				return;
 			}
 			pickupDate?.setCustomValidity('');
-			const fulfillment = String(formData.get('fulfillment'));
-			let response;
-			let result;
-			try {
-				response = await fetch('/api/orders', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({
-						name: formData.get('name'),
-						contact: formData.get('contact'),
-						fulfillment,
-						pickupCampus: fulfillment === 'pickup' ? formData.get('pickupCampus') : '',
-						pickupDate: fulfillment === 'pickup' ? pickupDateValue : '',
-						pickupTime: fulfillment === 'pickup' ? formData.get('pickupTime') : '',
-						notes: String(formData.get('notes') || '').trim(),
-						termsAccepted: formData.get('terms') === 'on',
-						items: cart.map((item) => ({
-							productId: products.get(item.name).id,
-							quantity: item.quantity
-						}))
-					})
-				});
-				result = await response.json();
-			} catch (error) {
-				console.error('Checkout request failed.', error);
-				showCartNotice('The order could not be sent. Check that Flask is running, then try again.', true);
-				return;
-			}
-			if (!response.ok) {
-				showCartNotice(result.error || 'The order could not be saved. Please try again.', true);
-				return;
-			}
-
-			cart.forEach((item) => {
-				const product = products.get(item.name);
-				product.stock -= item.quantity;
-				product.card.dataset.stock = String(product.stock);
-			});
+			const order = {
+				id: `PP-${Date.now().toString(36).toUpperCase()}`,
+				createdAt: new Date().toISOString(),
+				customerName: formData.get('name'),
+				contact: formData.get('contact'),
+				fulfillment: formData.get('fulfillment'),
+				pickupCampus: formData.get('fulfillment') === 'pickup' ? formData.get('pickupCampus') : '',
+				pickupDate: formData.get('fulfillment') === 'pickup' ? pickupDateValue : '',
+				pickupTime: formData.get('fulfillment') === 'pickup' ? formData.get('pickupTime') : '',
+				notes: String(formData.get('notes') || '').trim(),
+				termsAccepted: formData.get('terms') === 'on',
+				items: cart.map(({ name, price, quantity }) => ({ name, price, quantity })),
+				total: cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+			};
 			cart = [];
 			persistCart();
 			checkoutForm.reset();
+			updatePickupFields();
 			checkoutDialog.close();
-			showCartNotice(`Order ${result.orderId} was saved. Pera-Paraan will contact you to confirm it.`);
+			showOrderConfirmation(order);
 		});
 	}
 
 	renderCart();
-}
-
-startShop();
+	if (orderHistoryRemovalFailed) {
+		showCartNotice('Previous order history could not be removed from this browser.', true);
+	} else if (storageReadFailed) {
+		showCartNotice('Saved cart data could not be read. Your cart may appear empty.', true);
+	}
+	if (new URLSearchParams(window.location.search).get('checkout') === '1' && cart.length && checkoutDialog) {
+		checkoutDialog.showModal();
+	}

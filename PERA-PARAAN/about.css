@@ -800,7 +800,7 @@ select {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
     .site-footer {
         padding: 32px 6% 20px;
     }
@@ -812,6 +812,46 @@ select {
 
     .site-footer .footer-location {
         max-width: 420px;
+    }
+
+    .header {
+        height: auto;
+        min-height: 0;
+        flex-wrap: wrap;
+        padding: 6px 4%;
+        column-gap: 8px;
+        row-gap: 2px;
+    }
+
+    .logo {
+        gap: 4px;
+    }
+
+    .logo img {
+        width: clamp(54px, 18vw, 72px);
+        height: 36px;
+    }
+
+    .logo h1 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .navbar {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(7px, 2.5vw, 11px);
+        width: 100%;
+        padding: 3px 0 5px;
+        overflow: visible;
+    }
+
+    .navbar a {
+        padding: 6px 1px;
+        font-size: 11px;
+        white-space: nowrap;
     }
 
     .marquee-item {
@@ -871,80 +911,6 @@ select {
         width: 24px;
         height: 24px;
         margin-right: 12px;
-    }
-}
-
-@media (max-width: 950px) {
-    .header {
-        padding: 10px 4%;
-    }
-
-    .navbar {
-        gap: 18px;
-    }
-}
-
-@media (max-width: 750px) {
-    .header {
-        height: auto;
-        min-height: 0;
-        padding: 6px 4%;
-        gap: 0 10px;
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        gap: 6px;
-        min-width: 0;
-    }
-
-    .logo a {
-        min-width: 0;
-    }
-
-    .logo img {
-        width: 68px;
-        height: 44px;
-    }
-
-    .logo h1 {
-        margin: 0;
-        font-size: 19px;
-    }
-
-    .navbar {
-        order: 3;
-        flex: 1 1 100%;
-        width: 100%;
-        min-width: 0;
-        justify-content: safe center;
-        padding: 3px 0 0;
-        overflow-x: auto;
-        gap: clamp(8px, 2.5vw, 14px);
-    }
-
-    .navbar a {
-        padding: 6px 0;
-        font-size: 11px;
-    }
-}
-
-@media (max-width: 480px) {
-    .logo img {
-        width: 64px;
-        height: 42px;
-    }
-
-    .logo h1 {
-        font-size: 18px;
-    }
-
-    .navbar {
-        gap: clamp(8px, 2.5vw, 12px);
-    }
-
-    .navbar a {
-        font-size: 10px;
     }
 }
 

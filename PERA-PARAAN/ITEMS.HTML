@@ -33,14 +33,14 @@
 			<a href="latag.html">LATAG</a>
 			<a href="about.html" data-i18n="navAbout">ABOUT</a>
 			<a href="index.html#contact" data-i18n="navContact">CONTACT</a>
-			<button class="cart-toggle" type="button" aria-label="Open shopping cart">
-				<svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-					<circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5"></path>
-				</svg>
-				<span aria-hidden="true">CART</span>
-				<span class="cart-count" aria-live="polite">0</span>
-			</button>
 		</nav>
+		<button class="cart-toggle" type="button" aria-label="Open shopping cart">
+			<svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5"></path>
+			</svg>
+			<span aria-hidden="true">CART</span>
+			<span class="cart-count" aria-live="polite">0</span>
+		</button>
 	</header>
 
 		<main>
@@ -59,25 +59,12 @@
 			</div>
 
 			<nav class="shop-subnav" aria-label="Shop category navigation">
-				<button class="shop-subnav-button is-active" type="button" data-collection="all" aria-pressed="true">All Items</button>
-				<button class="shop-subnav-button" type="button" data-collection="stickers" aria-pressed="false">Stickers</button>
-				<button class="shop-subnav-button" type="button" data-collection="special" aria-pressed="false">Special Products / Services</button>
+				<button class="shop-subnav-button is-active" type="button" data-collection="stickers" aria-pressed="true">Stickers</button>
+				<button class="shop-subnav-button" type="button" data-collection="special" aria-pressed="false">Special Products</button>
 			</nav>
 
 			<div class="shop-layout">
 			<div class="product-container">
-				<article class="product-card coming-soon-card" data-collection="stickers" data-coming-soon="true" data-available="false" data-stock="0">
-					<div class="product-image">
-						<div class="coming-soon-sticker" aria-label="More courses coming soon">
-							<span>MORE PROGRAM</span>
-							<strong>COMING SOON</strong>
-						</div>
-					</div>
-					<div class="product-info">
-						<p class="product-label">COMING SOON</p>
-						<h2>More Program</h2>
-					</div>
-				</article>
 			</div>
 			<p class="search-empty" hidden>No products match your search in this category.</p>
 			</div>
@@ -85,7 +72,7 @@
 	<dialog class="item-dialog" aria-labelledby="dialog-title">
 		<button class="dialog-close" type="button" aria-label="Close item details">&times;</button>
 		<div class="dialog-content">
-			<img class="dialog-image" src="" alt="">
+			<img class="dialog-image" alt="">
 			<div class="dialog-info">
 				<h2 id="dialog-title"></h2>
 				<p class="dialog-collection"></p>
@@ -106,7 +93,7 @@
 		<ul class="cart-items"></ul>
 		<div class="cart-summary"><span>Total</span><strong class="cart-total">₱0</strong></div>
 		<button class="checkout-open" type="button" disabled>CHECKOUT</button>
-		<p class="cart-storage-note">Checkout sends an order request to Pera-Paraan. No payment is processed.</p>
+		<p class="cart-storage-note">Checkout shows a confirmation for this visit only. It does not send an order or process payment.</p>
 	</dialog>
 	<dialog class="checkout-dialog" aria-labelledby="checkout-title">
 		<button class="checkout-close" type="button" aria-label="Close checkout">&times;</button>
@@ -141,11 +128,20 @@
 			<button class="place-order" type="submit">PLACE ORDER</button>
 		</form>
 	</dialog>
+	<dialog class="order-confirmation-dialog" aria-labelledby="order-confirmation-title">
+		<button class="confirmation-close" type="button" aria-label="Close order confirmation">&times;</button>
+		<p class="product-label">ORDER REQUEST ONLY</p>
+		<h2 id="order-confirmation-title">Thank you, <span class="confirmation-customer"></span>!</h2>
+		<p>Your request <strong class="confirmation-order-id"></strong> is shown here for your reference only. It has not been saved or sent to the seller.</p>
+		<ul class="confirmation-items"></ul>
+		<p class="confirmation-total">Order total <strong></strong></p>
+		<p class="checkout-disclaimer">Contact Pera-Paraan directly to confirm availability and arrange payment and fulfillment.</p>
+		<button class="confirmation-done" type="button">CONTINUE SHOPPING</button>
+	</dialog>
 	<div class="cart-notice" role="status" aria-live="polite" hidden></div>
 
 	<script src="js.js"></script>
 	<script src="loading.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
 
 	<footer id="bottom">
 		<div class="footer-logo">pera-paraan</div>

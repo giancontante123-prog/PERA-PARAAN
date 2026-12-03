@@ -2,13 +2,13 @@ const latagStickers = [
     { name: 'College Of Public Administration', identity: 'College of Public Administration', image: 'images/pubad 11.jpg', description: 'Public Administration sticker design.', price: 50 },
     { name: 'College Of Information Technology', identity: 'College of Information Technology', image: 'images/IT 4.jpg', description: 'Information Technology sticker design.', price: 50 },
     { name: 'College Of Science', identity: 'College Of Science', image: 'images/1.jpg', description: 'College of Science sticker design.', price: 50 },
-    { name: 'College Of Arts', identity: 'College Of Arts', image: 'images/arts 5.jpg', description: 'College of Arts sticker design.', price: 50  },
+    { name: 'College Of Arts', identity: 'College Of Arts', image: 'images/arts 5.jpg', description: 'College of Arts sticker design.', price: 37.5 },
     { name: 'College Of Business Administration', identity: 'College Of Business Administration', image: 'images/BA 3.jpg', description: 'College of Business Administration sticker design.', price: 50 },
     { name: 'College Of Education', identity: 'College Of Education', image: 'images/educ 9.jpg', description: 'College of Education sticker design.', price: 50 },
-    { name: 'College Of Engineering', identity: 'College Of Engineering', image: 'images/engr 10.jpg', description: 'College of Engineering sticker design.', price: 50 } ,
-    { name: 'College Of Communication', identity: 'College Of Communication', image: 'images/item2.jpg', description: 'College of Communication sticker design.', price: 50 },
+    { name: 'College Of Engineering', identity: 'College Of Engineering', image: 'images/engr 10.jpg', description: 'College of Engineering sticker design.', price: 37.5 },
+    { name: 'College Of Communication', identity: 'College Of Communication', image: 'images/item2.jpg', description: 'College of Communication sticker design.', price: 37.5 },
     { name: 'College Of Social Science', identity: 'College Of Social Science', image: 'images/social science 7.jpg', description: 'College of Social Science sticker design.', price: 50 },
-    { name: 'College Of Tourism', identity: 'College Of Tourism', image: 'images/tourism 8.jpg', description: 'College of Tourism sticker design.', price: 50 }
+    { name: 'College Of Tourism', identity: 'College of Tourism', image: 'tourism 8.jpg', description: 'College of Tourism sticker design.', price: 50 }
 ];
 
 const latagPhoto = document.querySelector('.latag-photo');
@@ -26,6 +26,7 @@ const latagCartList = document.querySelector('.cart-items');
 const latagCartEmpty = document.querySelector('.cart-empty');
 const latagCartTotal = document.querySelector('.cart-total');
 const latagCartCount = document.querySelector('.cart-count');
+const latagStorageNote = document.querySelector('.cart-storage-note');
 const latagMoney = new Intl.NumberFormat('en-PH', {
     style: 'currency',
     currency: 'PHP',
@@ -36,7 +37,9 @@ let latagCart = [];
 try {
     const storedCart = JSON.parse(localStorage.getItem('pera-paraan-cart') || '[]');
     if (Array.isArray(storedCart)) latagCart = storedCart;
-} catch {
+} catch (error) {
+    console.error('Unable to read the cart from browser storage.', error);
+    latagStorageNote.textContent = 'The saved cart could not be read. You can still add items during this visit.';
     latagCart = [];
 }
 
@@ -93,7 +96,12 @@ function latagRenderCart() {
 }
 
 function latagSaveCart() {
-    localStorage.setItem('pera-paraan-cart', JSON.stringify(latagCart));
+    try {
+        localStorage.setItem('pera-paraan-cart', JSON.stringify(latagCart));
+    } catch (error) {
+        console.error('Unable to save the cart in browser storage.', error);
+        latagStorageNote.textContent = 'Browser storage is unavailable or full. Your cart will not be saved after this visit.';
+    }
     latagRenderCart();
 }
 
