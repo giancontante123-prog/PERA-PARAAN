@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Shop Dashboard | Pera-Paraan</title>
+	<link rel="icon" type="image/jpeg" href="LOGO.jpg">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-page">
+	<div class="page-loader" role="status" aria-live="polite">
+		<img src="LOGO.jpg" alt="">
+		<span class="loader-spinner" aria-hidden="true"></span>
+		<span>Loading product dashboard</span>
+	</div>
+
+	<header class="dashboard-header">
+		<a class="dashboard-brand" href="/">
+			<img src="LOGO.jpg" alt="">
+			<span>pera-paraan</span>
+			<strong>SHOP DASHBOARD</strong>
+		</a>
+		<a class="store-link" href="/ITEMS.HTML">View shop <span aria-hidden="true">↗</span></a>
+	</header>
+
+	<main class="dashboard-main">
+		<section class="dashboard-welcome">
+			<div>
+				<p class="dashboard-eyebrow">YOUR SHOP, YOUR WAY</p>
+				<h1>Product dashboard</h1>
+			</div>
+		</section>
+
+		<nav class="dashboard-tabs" aria-label="Dashboard sections">
+			<button class="dashboard-tab is-active" type="button" data-dashboard-view="products" aria-pressed="true">Products</button>
+			<button class="dashboard-tab" type="button" data-dashboard-view="orders" aria-pressed="false">
+				Orders <span class="order-count-badge" id="order-count-badge">0</span>
+			</button>
+		</nav>
+
+		<section class="dashboard-stats" aria-label="Shop summary">
+			<article class="stat-card">
+				<span class="stat-icon" aria-hidden="true">✿</span>
+				<div><span>Total products</span><strong id="total-count">—</strong></div>
+			</article>
+			<article class="stat-card">
+				<span class="stat-icon stat-icon-yellow" aria-hidden="true">✓</span>
+				<div><span>Available</span><strong id="available-count">—</strong></div>
+			</article>
+			<article class="stat-card">
+				<span class="stat-icon stat-icon-muted" aria-hidden="true">♡</span>
+				<div><span>Unavailable</span><strong id="unavailable-count">—</strong></div>
+			</article>
+			<article class="stat-card">
+				<span class="stat-icon stat-icon-yellow" aria-hidden="true">✉</span>
+				<div><span>Pending orders</span><strong id="pending-order-count">—</strong></div>
+			</article>
+		</section>
+
+		<section class="dashboard-view" id="products-view">
+			<div class="dashboard-layout">
+			<section class="editor-panel" aria-labelledby="editor-heading">
+				<div class="panel-heading">
+					<div>
+						<p class="dashboard-eyebrow" id="form-mode">NEW LISTING</p>
+						<h2 id="editor-heading">Add a product</h2>
+					</div>
+					<span class="editor-sparkle" aria-hidden="true">✦</span>
+				</div>
+				<form id="product-form">
+					<label for="product-name">Product name</label>
+					<input id="product-name" name="name" maxlength="120" placeholder="e.g. College Of Science" required>
+
+					<div class="field-pair">
+						<div>
+							<label for="product-category">Category</label>
+							<select id="product-category" name="collection" required>
+								<option value="stickers">Stickers</option>
+								<option value="special">Special products</option>
+							</select>
+						</div>
+						<div>
+							<label for="product-price">Price (₱)</label>
+							<input id="product-price" name="price" type="number" min="0" step="0.01" placeholder="50" required>
+						</div>
+					</div>
+
+					<div class="field-pair">
+						<div>
+							<label for="product-original-price">Original price (₱)</label>
+							<input id="product-original-price" name="originalPrice" type="number" min="0" step="0.01" placeholder="Optional">
+						</div>
+						<div>
+							<label for="product-discount">Discount (%)</label>
+							<input id="product-discount" name="discount" type="number" min="0" max="100" step="0.1" value="0">
+						</div>
+					</div>
+
+					<div class="field-pair">
+						<div>
+							<label for="product-stock">Stock</label>
+							<input id="product-stock" name="stock" type="number" min="0" step="1" value="0" required>
+						</div>
+						<div>
+							<label for="product-label">Product label</label>
+							<input id="product-label" name="label" maxlength="80" placeholder="Optional">
+						</div>
+					</div>
+
+					<label for="product-image">Image path or URL</label>
+					<input id="product-image" name="image" maxlength="500" placeholder="images/your-product.jpg">
+					<p class="field-hint">Use an image already in the project or an HTTP(S) image link.</p>
+
+					<label for="product-alt">Image description</label>
+					<input id="product-alt" name="alt" maxlength="250" placeholder="Describe the product image">
+
+					<fieldset class="product-flags">
+						<legend>Product settings</legend>
+						<label><input name="available" type="checkbox" checked> Available to order</label>
+						<label><input name="bestseller" type="checkbox"> Mark as bestseller</label>
+						<label><input name="comingSoon" type="checkbox"> Coming soon</label>
+					</fieldset>
+
+					<div class="form-actions">
+						<button class="primary-button" type="submit" id="save-product">Add product</button>
+						<button class="secondary-button" type="button" id="cancel-edit" hidden>Cancel edit</button>
+					</div>
+					<p class="dashboard-notice" id="form-notice" role="status" aria-live="polite" hidden></p>
+				</form>
+			</section>
+
+			<section class="catalog-panel" aria-labelledby="catalog-heading">
+				<div class="catalog-heading">
+					<div>
+						<p class="dashboard-eyebrow">MANAGE YOUR CATALOG</p>
+						<h2 id="catalog-heading">Your products</h2>
+					</div>
+					<label class="catalog-search">
+						<span class="visually-hidden">Search products</span>
+						<input id="product-search" type="search" placeholder="Search products">
+					</label>
+				</div>
+				<div id="product-list" class="product-list" aria-live="polite">
+					<p class="empty-state">Loading your products…</p>
+				</div>
+			</section>
+			</div>
+		</section>
+
+		<section class="dashboard-view orders-view" id="orders-view" hidden aria-labelledby="orders-heading">
+			<div class="orders-panel">
+				<div class="catalog-heading">
+					<div>
+						<p class="dashboard-eyebrow">CUSTOMER CHECKOUTS</p>
+						<h2 id="orders-heading">Order requests</h2>
+					</div>
+					<div class="orders-filters">
+						<label class="catalog-search">
+							<span class="visually-hidden">Search orders</span>
+							<input id="order-search" type="search" placeholder="Search name or order ID">
+						</label>
+						<label>
+							<span class="visually-hidden">Filter by order status</span>
+							<select id="order-status-filter">
+								<option value="all">All statuses</option>
+								<option value="pending">Pending</option>
+								<option value="completed">Completed</option>
+								<option value="cancelled">Cancelled</option>
+							</select>
+						</label>
+					</div>
+				</div>
+				<p class="orders-result" id="orders-result" role="status" aria-live="polite"></p>
+				<p class="dashboard-notice orders-notice" id="orders-notice" role="status" aria-live="polite" hidden></p>
+				<div class="orders-list" id="orders-list" aria-live="polite">
+					<p class="empty-state">Loading orders…</p>
+				</div>
+			</div>
+		</section>
+	</main>
+	<script src="loading.js"></script>
+	<script src="dashboard.js"></script>
+</body>
+</html>

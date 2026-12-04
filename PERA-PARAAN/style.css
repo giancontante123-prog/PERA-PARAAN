@@ -2059,6 +2059,22 @@ ITEMS
     background: #fff7fb;
 }
 
+.pickup-only-note {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff3d4;
+    color: #745218;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pickup-only-note strong {
+    margin-right: 5px;
+    color: var(--pink-dark);
+    font-family: 'Fredoka', sans-serif;
+}
+
 .pickup-details[hidden] {
     display: none;
 }

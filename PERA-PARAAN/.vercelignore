@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+**/__pycache__/
+instance/
+orders.json
+Check out details
+Check out details.txt
+*.sqlite3
+*.db

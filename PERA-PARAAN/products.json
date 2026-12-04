@@ -1,0 +1,141 @@
+[
+  {
+    "id": "college-of-science",
+    "name": "College Of Science",
+    "image": "images/1.jpg",
+    "alt": "College of Science sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-arts",
+    "name": "College Of Arts",
+    "image": "images/arts 5.jpg",
+    "alt": "College of Arts sticker design",
+    "collection": "stickers",
+    "price": 37.5,
+    "originalPrice": 50,
+    "discount": 25,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-business-administration",
+    "name": "College Of Business Administration",
+    "image": "images/BA 3.jpg",
+    "alt": "College of Business Administration sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-education",
+    "name": "College Of Education",
+    "image": "images/educ 9.jpg",
+    "alt": "College of Education sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-engineering",
+    "name": "College Of Engineering",
+    "image": "images/engr 10.jpg",
+    "alt": "College of Engineering sticker design",
+    "collection": "stickers",
+    "price": 37.5,
+    "originalPrice": 50,
+    "discount": 25,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-information-technology",
+    "name": "College Of Information Technology",
+    "image": "images/IT 4.jpg",
+    "alt": "College of Information Technology sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true,
+    "bestseller": true
+  },
+  {
+    "id": "college-of-communication",
+    "name": "College Of Communication",
+    "image": "images/item2.jpg",
+    "alt": "College of Communication sticker design",
+    "collection": "stickers",
+    "price": 37.5,
+    "originalPrice": 50,
+    "discount": 25,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-public-administration",
+    "name": "College Of Public Administration",
+    "image": "images/pubad 11.jpg",
+    "alt": "College of Public Administration sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true,
+    "bestseller": true
+  },
+  {
+    "id": "college-of-social-science",
+    "name": "College Of Social Science",
+    "image": "images/social science 7.jpg",
+    "alt": "College of Social Science sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "college-of-tourism",
+    "name": "College Of Tourism",
+    "image": "tourism 8.jpg",
+    "alt": "College of Tourism sticker design",
+    "collection": "stickers",
+    "price": 50,
+    "stock": 20,
+    "available": true
+  },
+  {
+    "id": "more-program",
+    "name": "More Program",
+    "collection": "stickers",
+    "price": 0,
+    "stock": 0,
+    "available": false,
+    "comingSoon": true
+  },
+  {
+    "id": "birthday-items",
+    "name": "Birthday Items",
+    "image": "images/birthday.jpg",
+    "alt": "Birthday items",
+    "collection": "special",
+    "price": 150,
+    "stock": 0,
+    "available": false,
+    "label": "SPECIAL PRODUCT"
+  },
+  {
+    "id": "invitation-cards",
+    "name": "Invitation Cards",
+    "image": "images/INVITAtion.jpg",
+    "alt": "Invitation cards",
+    "collection": "special",
+    "price": 100,
+    "stock": 0,
+    "available": false,
+    "label": "SPECIAL PRODUCT"
+  }
+]

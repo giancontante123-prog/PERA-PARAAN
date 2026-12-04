@@ -93,23 +93,19 @@
 		<ul class="cart-items"></ul>
 		<div class="cart-summary"><span>Total</span><strong class="cart-total">₱0</strong></div>
 		<button class="checkout-open" type="button" disabled>CHECKOUT</button>
-		<p class="cart-storage-note">Checkout shows a confirmation for this visit only. It does not send an order or process payment.</p>
+		<p class="cart-storage-note">Checkout saves your order request. Pickup is available at PUP Main or PUP Sto. Tomas.</p>
 	</dialog>
 	<dialog class="checkout-dialog" aria-labelledby="checkout-title">
 		<button class="checkout-close" type="button" aria-label="Close checkout">&times;</button>
 		<h2 id="checkout-title">Checkout</h2>
-		<p class="checkout-intro">Share your details so we can coordinate your order.</p>
+		<p class="checkout-intro">Pickup only. Choose where and when to collect your order.</p>
 		<form class="checkout-form">
 			<label for="customer-name">Name</label>
 			<input id="customer-name" name="name" autocomplete="name" required>
 			<label for="customer-contact">Contact number or email</label>
 			<input id="customer-contact" name="contact" autocomplete="email" required>
-			<label for="fulfillment">Fulfillment</label>
-			<select id="fulfillment" name="fulfillment" required>
-				<option value="pickup">Pickup</option>
-				<option value="delivery">Delivery (coordinate details with seller)</option>
-			</select>
-			<div class="pickup-details" hidden>
+			<p class="pickup-only-note"><strong>Pickup</strong> at PUP Main or PUP Sto. Tomas</p>
+			<div class="pickup-details">
 				<label for="pickup-campus">Pickup campus</label>
 				<select id="pickup-campus" name="pickupCampus">
 					<option value="PUP Main">PUP Main</option>
@@ -124,7 +120,7 @@
 			<textarea id="order-notes" name="notes" rows="3" placeholder="Additional details"></textarea>
 			<label class="terms-check"><input name="terms" type="checkbox" required> I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</label>
 			<p class="checkout-total">Order total <strong class="checkout-total-value">₱0</strong></p>
-			<p class="checkout-disclaimer">This is an order request only. Payment and final fulfillment will be arranged directly with Pera-Paraan.</p>
+			<p class="checkout-disclaimer">This is a pickup order request only. Payment will be arranged directly with Pera-Paraan.</p>
 			<button class="place-order" type="submit">PLACE ORDER</button>
 		</form>
 	</dialog>
@@ -132,10 +128,10 @@
 		<button class="confirmation-close" type="button" aria-label="Close order confirmation">&times;</button>
 		<p class="product-label">ORDER REQUEST ONLY</p>
 		<h2 id="order-confirmation-title">Thank you, <span class="confirmation-customer"></span>!</h2>
-		<p>Your request <strong class="confirmation-order-id"></strong> is shown here for your reference only. It has not been saved or sent to the seller.</p>
+		<p>Your request <strong class="confirmation-order-id"></strong> has been saved. Contact Pera-Paraan directly to confirm availability.</p>
 		<ul class="confirmation-items"></ul>
 		<p class="confirmation-total">Order total <strong></strong></p>
-		<p class="checkout-disclaimer">Contact Pera-Paraan directly to confirm availability and arrange payment and fulfillment.</p>
+		<p class="checkout-disclaimer">Contact Pera-Paraan directly to confirm availability and arrange payment and pickup.</p>
 		<button class="confirmation-done" type="button">CONTINUE SHOPPING</button>
 	</dialog>
 	<div class="cart-notice" role="status" aria-live="polite" hidden></div>
