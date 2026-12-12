@@ -34,6 +34,7 @@
 
 		<nav class="dashboard-tabs" aria-label="Dashboard sections">
 			<button class="dashboard-tab is-active" type="button" data-dashboard-view="products" aria-pressed="true">Products</button>
+			<button class="dashboard-tab" type="button" data-dashboard-view="inventory" aria-pressed="false">Inventory</button>
 			<button class="dashboard-tab" type="button" data-dashboard-view="orders" aria-pressed="false">
 				Orders <span class="order-count-badge" id="order-count-badge">0</span>
 			</button>
@@ -145,6 +146,52 @@
 					<p class="empty-state">Loading your products…</p>
 				</div>
 			</section>
+			</div>
+		</section>
+
+		<section class="dashboard-view inventory-view" id="inventory-view" hidden aria-labelledby="inventory-heading">
+			<div class="inventory-panel">
+				<div class="catalog-heading">
+					<div>
+						<p class="dashboard-eyebrow">LIVE SHOP STOCK</p>
+						<h2 id="inventory-heading">Inventory overview</h2>
+						<p class="inventory-help">Stock refreshes every 5 seconds while this dashboard is active.</p>
+					</div>
+					<label class="catalog-search">
+						<span class="visually-hidden">Search inventory</span>
+						<input id="inventory-search" type="search" placeholder="Search products">
+					</label>
+				</div>
+				<div class="inventory-summary" aria-label="Inventory summary">
+					<article class="inventory-summary-card">
+						<span>Units in stock</span>
+						<strong id="inventory-unit-count">—</strong>
+					</article>
+					<article class="inventory-summary-card">
+						<span>Products available</span>
+						<strong id="inventory-product-count">—</strong>
+					</article>
+					<article class="inventory-summary-card">
+						<span>Unavailable products</span>
+						<strong id="inventory-unavailable-count">—</strong>
+					</article>
+				</div>
+				<p class="inventory-result" id="inventory-result" role="status" aria-live="polite"></p>
+				<div class="inventory-table-wrap">
+					<table class="inventory-table">
+						<thead>
+							<tr>
+								<th scope="col">Product</th>
+								<th scope="col">Category</th>
+								<th scope="col">Available stock</th>
+								<th scope="col">Shop status</th>
+							</tr>
+						</thead>
+						<tbody id="inventory-table-body">
+							<tr><td class="inventory-empty-state" colspan="4">Loading inventory…</td></tr>
+						</tbody>
+					</table>
+				</div>
 			</div>
 		</section>
 

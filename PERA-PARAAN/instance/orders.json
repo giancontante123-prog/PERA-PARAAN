@@ -1,6 +1,668 @@
 {
   "orders": [
     {
+      "orderId": "PP-5A123799",
+      "customer": {
+        "name": "Maam Nel V",
+        "contact": "maamnelv@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-14",
+        "pickupTime": "14:52"
+      },
+      "notes": "",
+      "total": 2000.0,
+      "status": "Cancelled",
+      "createdAt": "2026-12-12T06:52:16+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-business-administration",
+          "productName": "College Of Business Administration",
+          "unitPrice": 50.0,
+          "quantity": 20,
+          "lineTotal": 1000.0
+        },
+        {
+          "productId": "college-of-social-science",
+          "productName": "College Of Social Science",
+          "unitPrice": 50.0,
+          "quantity": 20,
+          "lineTotal": 1000.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-5EB07C9E",
+      "customer": {
+        "name": "jana",
+        "contact": "jana@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-24",
+        "pickupTime": "16:10"
+      },
+      "notes": "discount po",
+      "total": 50.0,
+      "status": "Completed",
+      "createdAt": "2026-12-12T06:44:55+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-A2B1DFE8",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-13",
+        "pickupTime": "15:40"
+      },
+      "notes": "",
+      "total": 300.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:40:31+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 6,
+          "lineTotal": 300.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-BD6AB5C5",
+      "customer": {
+        "name": "Si gab basta nabira ng di kilala",
+        "contact": "ivit"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-19",
+        "pickupTime": "15:32"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Completed",
+      "createdAt": "2026-12-12T06:32:13+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-562BC663",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-19",
+        "pickupTime": "15:26"
+      },
+      "notes": "S",
+      "total": 300.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:26:26+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 6,
+          "lineTotal": 300.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-0CF826ED",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-20",
+        "pickupTime": "16:17"
+      },
+      "notes": "",
+      "total": 112.5,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:17:24+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-arts",
+          "productName": "College Of Arts",
+          "unitPrice": 37.5,
+          "quantity": 3,
+          "lineTotal": 112.5
+        }
+      ]
+    },
+    {
+      "orderId": "PP-9F885E68",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-12",
+        "pickupTime": "15:15"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:15:47+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-5BE99905",
+      "customer": {
+        "name": "V",
+        "contact": "Hh"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-19",
+        "pickupTime": "14:13"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:13:24+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-D2D3ACF4",
+      "customer": {
+        "name": "Uaha",
+        "contact": "haba"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-12",
+        "pickupTime": "14:10"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:10:35+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-tourism",
+          "productName": "College Of Tourism",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-F6E72A2B",
+      "customer": {
+        "name": "Du",
+        "contact": "mc"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-25",
+        "pickupTime": "15:07"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:08:01+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-E911FBC6",
+      "customer": {
+        "name": "ewqe",
+        "contact": "ewqewq"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-12",
+        "pickupTime": "17:08"
+      },
+      "notes": "ewq",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:05:40+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-DDE5EBEE",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-19",
+        "pickupTime": "15:20"
+      },
+      "notes": "Hoh",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T06:01:02+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-8A349346",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-26",
+        "pickupTime": "16:56"
+      },
+      "notes": "",
+      "total": 150.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:56:56+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 3,
+          "lineTotal": 150.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-69A9FB7A",
+      "customer": {
+        "name": "Si gab basta nabira ng di kilala",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-26",
+        "pickupTime": "15:54"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:54:52+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-3A2F5856",
+      "customer": {
+        "name": "Gian",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-18",
+        "pickupTime": "15:53"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:53:49+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-75FE3A01",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-12",
+        "pickupTime": "15:48"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:48:42+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-3D48BB23",
+      "customer": {
+        "name": "F7fi",
+        "contact": "fjr"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-19",
+        "pickupTime": "15:45"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:45:57+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-838C6273",
+      "customer": {
+        "name": "Yg",
+        "contact": "hh"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-12",
+        "pickupTime": "14:45"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:45:07+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-DF3200BD",
+      "customer": {
+        "name": "Gain",
+        "contact": "hahs"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-25",
+        "pickupTime": "13:44"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:44:34+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-DE99E79E",
+      "customer": {
+        "name": "Vug",
+        "contact": "ivit"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-18",
+        "pickupTime": "16:43"
+      },
+      "notes": "",
+      "total": 100.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:43:11+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        },
+        {
+          "productId": "college-of-public-administration",
+          "productName": "College Of Public Administration",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-8320DD6F",
+      "customer": {
+        "name": "JANDER MAGISO",
+        "contact": "giancontante123@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-12",
+        "pickupTime": "13:39"
+      },
+      "notes": "",
+      "total": 50.0,
+      "status": "Pending",
+      "createdAt": "2026-12-12T05:39:13+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-590B5019",
+      "customer": {
+        "name": "Gian",
+        "contact": "contante"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-18",
+        "pickupTime": "17:31"
+      },
+      "notes": "Ggy",
+      "total": 50.0,
+      "status": "Completed",
+      "createdAt": "2026-12-12T05:31:49+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-E2C99C06",
+      "customer": {
+        "name": "Aldrich",
+        "contact": "aldrich@gmail.com"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Sto. Tomas",
+        "pickupDate": "2026-12-13",
+        "pickupTime": "14:06"
+      },
+      "notes": "Pagmamahal ba meron kayo yah",
+      "total": 1000.0,
+      "status": "Completed",
+      "createdAt": "2026-12-12T05:16:13+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 20,
+          "lineTotal": 1000.0
+        }
+      ]
+    },
+    {
+      "orderId": "PP-DA2A15B1",
+      "customer": {
+        "name": "Jander",
+        "contact": "09916588380"
+      },
+      "fulfillment": {
+        "method": "pickup",
+        "pickupCampus": "PUP Main",
+        "pickupDate": "2026-12-13",
+        "pickupTime": "12:40"
+      },
+      "notes": "Badap ka gian",
+      "total": 50.0,
+      "status": "Completed",
+      "createdAt": "2026-12-12T03:40:27+00:00",
+      "termsAccepted": true,
+      "items": [
+        {
+          "productId": "college-of-information-technology",
+          "productName": "College Of Information Technology",
+          "unitPrice": 50.0,
+          "quantity": 1,
+          "lineTotal": 50.0
+        }
+      ]
+    },
+    {
       "orderId": "PP-64979B86",
       "customer": {
         "name": "Daniella khate",
@@ -14,7 +676,7 @@
       },
       "notes": "gsscsvvss",
       "total": 550.0,
-      "status": "Completed",
+      "status": "Cancelled",
       "createdAt": "2026-12-04T20:40:51+00:00",
       "termsAccepted": true,
       "items": [

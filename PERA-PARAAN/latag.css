@@ -355,6 +355,7 @@ a { color: inherit; text-decoration: none; }
     .latag-hotspot { min-width: 30px; min-height: 38px; }
     .latag-product-detail { grid-template-columns: 1fr; gap: 16px; padding-top: 26px; }
     .latag-product-image { max-height: 40vh; }
+    .latag-footer { padding: 8px 12px; font-size: 11px; }
 }
 
 @media (max-width: 420px) {

@@ -1,25 +1,33 @@
 [
   {
-    "id": "college-of-science",
     "name": "College Of Science",
     "image": "images/1.jpg",
     "alt": "College of Science sticker design",
     "collection": "stickers",
-    "price": 50,
-    "stock": 20,
-    "available": true
+    "price": 50.0,
+    "stock": 0,
+    "available": false,
+    "originalPrice": null,
+    "discount": 0.0,
+    "bestseller": false,
+    "label": "",
+    "comingSoon": true,
+    "id": "college-of-science"
   },
   {
-    "id": "college-of-arts",
     "name": "College Of Arts",
     "image": "images/arts 5.jpg",
     "alt": "College of Arts sticker design",
     "collection": "stickers",
     "price": 37.5,
-    "originalPrice": 50,
-    "discount": 25,
-    "stock": 20,
-    "available": true
+    "stock": 0,
+    "available": true,
+    "originalPrice": 50.0,
+    "discount": 0.0,
+    "bestseller": false,
+    "label": "",
+    "comingSoon": false,
+    "id": "college-of-arts"
   },
   {
     "id": "college-of-business-administration",
@@ -60,21 +68,24 @@
     "alt": "College of Information Technology sticker design",
     "collection": "stickers",
     "price": 50,
-    "stock": 20,
+    "stock": 13,
     "available": true,
     "bestseller": true
   },
   {
-    "id": "college-of-communication",
     "name": "College Of Communication",
     "image": "images/item2.jpg",
     "alt": "College of Communication sticker design",
     "collection": "stickers",
     "price": 37.5,
-    "originalPrice": 50,
-    "discount": 25,
-    "stock": 20,
-    "available": true
+    "stock": 30,
+    "available": true,
+    "originalPrice": 50.0,
+    "discount": 25.0,
+    "bestseller": false,
+    "label": "",
+    "comingSoon": false,
+    "id": "college-of-communication"
   },
   {
     "id": "college-of-public-administration",

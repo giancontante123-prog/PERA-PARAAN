@@ -207,6 +207,8 @@ function initializeShop() {
 	const products = new Map();
 	let noticeTimeout;
 	let storageReadFailed = false;
+	let inventoryFresh = true;
+	let inventoryRefreshPromise = null;
 
 	function readStoredCart() {
 		try {
@@ -245,16 +247,23 @@ function initializeShop() {
 	}
 
 	const storedCart = cart;
+	let cartAdjustedOnLoad = false;
 	cart = storedCart.filter((item) => {
-		if (!item || typeof item.name !== 'string') return false;
+		if (!item || typeof item.name !== 'string') {
+			cartAdjustedOnLoad = true;
+			return false;
+		}
 		const product = products.get(item.name);
-		return product && product.available && Number.isFinite(item.quantity) && item.quantity > 0;
+		const valid = product && product.available && Number.isFinite(item.quantity) && item.quantity > 0;
+		if (!valid) cartAdjustedOnLoad = true;
+		return valid;
 	}).map((item) => {
 		const product = products.get(item.name);
-		return { name: product.name, price: product.price, quantity: Math.min(Math.floor(item.quantity), product.stock) };
+		const quantity = Math.min(Math.floor(item.quantity), product.stock);
+		if (quantity !== item.quantity) cartAdjustedOnLoad = true;
+		return { name: product.name, price: product.price, quantity };
 	}).filter((item) => item.quantity > 0);
 	if (cart.length !== storedCart.length) {
-		storageReadFailed = true;
 		console.warn('Some invalid or unavailable saved cart items were ignored.');
 	}
 
@@ -264,6 +273,92 @@ function initializeShop() {
 
 	function remainingStock(product) {
 		return Math.max(0, product.stock - quantityInCart(product.name));
+	}
+
+	function stockStatusMessage(product, remaining) {
+		if (!inventoryFresh) return 'Stock status unavailable';
+		if (!product.available) return 'Not available';
+		return remaining > 0 ? `${remaining} left in stock` : 'Out of stock';
+	}
+
+	function refreshInventory(announceCartChanges = false) {
+		if (inventoryRefreshPromise) return inventoryRefreshPromise;
+		inventoryRefreshPromise = fetch('/api/products')
+			.then(async (response) => {
+				if (!response.ok) throw new Error('Unable to refresh current stock.');
+				const catalog = await response.json();
+				if (!Array.isArray(catalog)) throw new Error('The product catalog response is invalid.');
+
+				let cartAdjusted = false;
+				catalog.forEach((latest) => {
+					const product = [...products.values()].find((item) => item.id === latest.id);
+					if (!product) return;
+					product.stock = latest.stock;
+					product.available = latest.available;
+					product.card.dataset.stock = String(latest.stock);
+					product.card.dataset.available = String(latest.available);
+				});
+
+				cart = cart.flatMap((item) => {
+					const product = products.get(item.name);
+					if (!product || !product.available || product.stock <= 0) {
+						cartAdjusted = true;
+						return [];
+					}
+					const quantity = Math.min(item.quantity, product.stock);
+					if (quantity !== item.quantity) cartAdjusted = true;
+					return [{ name: product.name, price: item.price, quantity }];
+				});
+
+				inventoryFresh = true;
+				renderCart();
+				if (cartAdjusted) {
+					try {
+						localStorage.setItem('pera-paraan-cart', JSON.stringify(cart));
+					} catch (error) {
+						console.error('Unable to save the refreshed cart.', error);
+					}
+					if (announceCartChanges) {
+						showCartNotice('Stock changed. Your cart was updated; review it before ordering.', true);
+					}
+				}
+				if (selectedProduct && dialogAvailability) {
+					const remaining = remainingStock(selectedProduct);
+					dialogAvailability.textContent = stockStatusMessage(selectedProduct, remaining);
+					dialogAvailability.className = selectedProduct.available && remaining > 0
+						? 'dialog-availability availability-available'
+						: 'dialog-availability availability-unavailable';
+					if (itemQuantity) {
+						itemQuantity.max = String(remaining);
+						if (Number(itemQuantity.value) > remaining) itemQuantity.value = String(Math.max(1, remaining));
+						itemQuantity.disabled = remaining < 1;
+					}
+					if (addToCartButton) {
+						const inStock = selectedProduct.available && remaining > 0;
+						addToCartButton.disabled = !inStock;
+						addToCartButton.textContent = inStock ? 'ADD TO CART' : 'NOT AVAILABLE';
+					}
+				}
+				return { cartAdjusted };
+		})
+			.catch((error) => {
+				inventoryFresh = false;
+				renderCart();
+				if (dialogAvailability) {
+					dialogAvailability.textContent = stockStatusMessage(selectedProduct || { available: false }, 0);
+					dialogAvailability.className = 'dialog-availability availability-unavailable';
+				}
+				if (addToCartButton) {
+					addToCartButton.disabled = true;
+					addToCartButton.textContent = 'STOCK CHECK UNAVAILABLE';
+				}
+				showCartNotice('Stock could not be checked. Please retry before ordering.', true);
+				throw error;
+			})
+			.finally(() => {
+				inventoryRefreshPromise = null;
+			});
+		return inventoryRefreshPromise;
 	}
 
 	function showCartNotice(message, isWarning = false) {
@@ -353,7 +448,7 @@ function initializeShop() {
 			increase.type = 'button';
 			increase.textContent = '+';
 			increase.setAttribute('aria-label', `Add one ${item.name}`);
-			increase.disabled = !product || item.quantity >= product.stock;
+			increase.disabled = !inventoryFresh || !product || item.quantity >= product.stock;
 			increase.addEventListener('click', () => updateQuantity(index, 1));
 			const remove = document.createElement('button');
 			remove.type = 'button';
@@ -371,14 +466,14 @@ function initializeShop() {
 		cartEmpty.hidden = cart.length > 0;
 		cartTotal.textContent = currency.format(total);
 		if (checkoutTotal) checkoutTotal.textContent = currency.format(total);
-		if (checkoutButton) checkoutButton.disabled = cart.length === 0;
+		if (checkoutButton) checkoutButton.disabled = cart.length === 0 || !inventoryFresh;
 		products.forEach((product) => {
 			const stockLabel = product.card.querySelector('.stock-status');
 			if (stockLabel) {
 				const remaining = remainingStock(product);
-				stockLabel.textContent = !product.available ? 'Not available' : remaining > 0 ? `In stock: ${remaining}` : 'Out of stock';
-				stockLabel.classList.toggle('availability-unavailable', !product.available || remaining === 0);
-				stockLabel.classList.toggle('availability-available', product.available && remaining > 0);
+				stockLabel.textContent = stockStatusMessage(product, remaining);
+				stockLabel.classList.toggle('availability-unavailable', !inventoryFresh || !product.available || remaining === 0);
+				stockLabel.classList.toggle('availability-available', inventoryFresh && product.available && remaining > 0);
 			}
 		});
 	}
@@ -395,6 +490,10 @@ function initializeShop() {
 
 	function updateQuantity(index, change) {
 		if (!cart[index]) return;
+		if (change > 0 && !inventoryFresh) {
+			showCartNotice('Stock could not be checked. Please retry before changing quantities.', true);
+			return;
+		}
 		const product = products.get(cart[index].name);
 		if (change > 0 && (!product || !product.available || cart[index].quantity >= product.stock)) {
 			showCartNotice(`Only ${product ? product.stock - cart[index].quantity : 0} more ${cart[index].name} sticker(s) are in stock.`, true);
@@ -406,6 +505,10 @@ function initializeShop() {
 	}
 
 	function addProductToCart(product, quantity) {
+		if (!inventoryFresh) {
+			showCartNotice('Stock could not be checked. Please retry before ordering.', true);
+			return false;
+		}
 		if (!product || !product.available) return false;
 		const remaining = remainingStock(product);
 		if (!Number.isInteger(quantity) || quantity < 1 || quantity > remaining) {
@@ -445,7 +548,9 @@ function initializeShop() {
 			const availabilityLabel = document.createElement('p');
 			availabilityLabel.className = productAvailable ? 'availability-available' : 'availability-unavailable';
 			availabilityLabel.classList.add('stock-status');
-			availabilityLabel.textContent = productAvailable ? `In stock: ${product.stock}` : 'Not available';
+			availabilityLabel.setAttribute('aria-live', 'polite');
+			availabilityLabel.setAttribute('aria-atomic', 'true');
+			availabilityLabel.textContent = stockStatusMessage(product, product.stock);
 			const productButton = card.querySelector('.product-button');
 			card.querySelector('.product-info').insertBefore(priceLabel, productButton);
 			card.querySelector('.product-info').insertBefore(availabilityLabel, productButton);
@@ -477,7 +582,7 @@ function initializeShop() {
 				}
 				if (dialogAvailability) {
 					const remaining = remainingStock(product);
-					dialogAvailability.textContent = !productAvailable ? 'Not available' : remaining > 0 ? `In stock: ${remaining}` : 'Out of stock';
+					dialogAvailability.textContent = stockStatusMessage(product, remaining);
 					dialogAvailability.className = productAvailable && remaining > 0 ? 'dialog-availability availability-available' : 'dialog-availability availability-unavailable';
 				}
 				if (itemQuantity) {
@@ -487,7 +592,7 @@ function initializeShop() {
 				}
 				if (dialogSubtotal) dialogSubtotal.textContent = `Subtotal: ${currency.format(productPrice)}`;
 				if (addToCartButton) {
-					const inStock = productAvailable && remainingStock(product) > 0;
+				const inStock = inventoryFresh && productAvailable && remainingStock(product) > 0;
 					addToCartButton.disabled = !inStock;
 					addToCartButton.textContent = inStock ? 'ADD TO CART' : 'NOT AVAILABLE';
 				}
@@ -585,6 +690,15 @@ function initializeShop() {
 			const placeOrderButton = checkoutForm.querySelector('.place-order');
 			placeOrderButton.disabled = true;
 			try {
+				const inventoryUpdate = await refreshInventory();
+				if (inventoryUpdate.cartAdjusted) {
+					showCartNotice('Stock changed. Your cart was updated; review it and submit again.', true);
+					return;
+				}
+				if (!cart.length) {
+					showCartNotice('The selected products are no longer available.', true);
+					return;
+				}
 				const response = await fetch('/api/orders', {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
@@ -605,6 +719,13 @@ function initializeShop() {
 				});
 				const result = await response.json();
 				if (!response.ok) throw new Error(result.error || 'The order could not be saved.');
+				result.order.items.forEach((item) => {
+					const product = products.get(item.name);
+					if (product && Number.isInteger(item.stockRemaining)) {
+						product.stock = item.stockRemaining;
+						product.card.dataset.stock = String(item.stockRemaining);
+					}
+				});
 				cart = [];
 				persistCart();
 				checkoutForm.reset();
@@ -620,9 +741,24 @@ function initializeShop() {
 		});
 	}
 
+	window.addEventListener('focus', () => {
+		refreshInventory(true).catch(() => {});
+	});
+	window.setInterval(() => {
+		if (document.visibilityState !== 'visible') return;
+		refreshInventory(true).catch(() => {});
+	}, 5000);
+
 	renderCart();
 	if (storageReadFailed) {
 		showCartNotice('Saved cart data could not be read. Your cart may appear empty.', true);
+	} else if (cartAdjustedOnLoad) {
+		try {
+			localStorage.setItem('pera-paraan-cart', JSON.stringify(cart));
+		} catch (error) {
+			console.error('Unable to save the refreshed cart.', error);
+		}
+		showCartNotice('Some cart items changed because of current stock. Review your cart before ordering.', true);
 	}
 	if (new URLSearchParams(window.location.search).get('checkout') === '1' && cart.length && checkoutDialog) {
 		checkoutDialog.showModal();

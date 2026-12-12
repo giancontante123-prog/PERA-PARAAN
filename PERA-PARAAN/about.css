@@ -802,7 +802,44 @@ select {
 
 @media (max-width: 700px) {
     .site-footer {
-        padding: 32px 6% 20px;
+        padding: 20px 4% 12px;
+    }
+
+    .footer-brand .footer-logo,
+    .site-footer .footer-logo {
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    .site-footer > p,
+    .footer-brand > p,
+    .footer-contact-links a,
+    .footer-location span {
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .site-footer .footer-grid {
+        gap: 14px;
+    }
+
+    .footer-links-column {
+        gap: 8px;
+    }
+
+    .footer-contact-links {
+        gap: 8px 14px;
+        margin-top: 12px;
+    }
+
+    .footer-location {
+        margin-top: 12px;
+    }
+
+    .site-footer .copyright {
+        margin-top: 12px;
+        padding-top: 10px;
+        font-size: 11px;
     }
 
     .site-footer .footer-grid {

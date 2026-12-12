@@ -4,6 +4,8 @@ const formNotice = document.querySelector('#form-notice');
 const saveButton = document.querySelector('#save-product');
 const cancelButton = document.querySelector('#cancel-edit');
 const searchInput = document.querySelector('#product-search');
+const inventorySearch = document.querySelector('#inventory-search');
+const inventoryTableBody = document.querySelector('#inventory-table-body');
 const ordersList = document.querySelector('#orders-list');
 const ordersSearch = document.querySelector('#order-search');
 const orderStatusFilter = document.querySelector('#order-status-filter');
@@ -12,6 +14,8 @@ const ordersNotice = document.querySelector('#orders-notice');
 const products = [];
 const orders = [];
 let editingProductId = null;
+let productsRefreshPromise = null;
+let stockFieldEdited = false;
 
 const fields = {
 	name: document.querySelector('#product-name'),
@@ -61,6 +65,26 @@ async function requestJson(url, options = {}) {
 	return result;
 }
 
+function refreshProducts() {
+	if (!productsRefreshPromise) {
+		productsRefreshPromise = requestJson('/api/admin/products')
+			.then((items) => {
+				products.splice(0, products.length, ...items);
+				if (editingProductId !== null && !stockFieldEdited) {
+					const editedProduct = items.find(
+						(product) => product.id === editingProductId
+					);
+					if (editedProduct) fields.stock.value = String(editedProduct.stock);
+				}
+				renderProducts();
+			})
+			.finally(() => {
+				productsRefreshPromise = null;
+			});
+	}
+	return productsRefreshPromise;
+}
+
 function updateSummary() {
 	document.querySelector('#total-count').textContent = String(products.length);
 	document.querySelector('#available-count').textContent = String(
@@ -73,6 +97,70 @@ function updateSummary() {
 		orders.filter((order) => order.status.toLowerCase() === 'pending').length
 	);
 	document.querySelector('#order-count-badge').textContent = String(orders.length);
+}
+
+function inventoryMessageRow(message) {
+	const row = document.createElement('tr');
+	const cell = document.createElement('td');
+	cell.className = 'inventory-empty-state';
+	cell.colSpan = 4;
+	cell.textContent = message;
+	row.append(cell);
+	return row;
+}
+
+function renderInventory() {
+	const query = inventorySearch.value.trim().toLocaleLowerCase();
+	const matchingProducts = products.filter((product) =>
+		product.name.toLocaleLowerCase().includes(query)
+	);
+	const availableProducts = products.filter(
+		(product) => product.available && product.stock > 0
+	).length;
+	const unavailableProducts = products.length - availableProducts;
+	const totalUnits = products.reduce((total, product) => total + product.stock, 0);
+
+	document.querySelector('#inventory-unit-count').textContent = String(totalUnits);
+	document.querySelector('#inventory-product-count').textContent = String(availableProducts);
+	document.querySelector('#inventory-unavailable-count').textContent = String(unavailableProducts);
+	document.querySelector('#inventory-result').textContent =
+		`${matchingProducts.length} of ${products.length} products shown`;
+
+	inventoryTableBody.replaceChildren();
+	if (matchingProducts.length === 0) {
+		inventoryTableBody.append(
+			inventoryMessageRow(
+				products.length === 0
+					? 'No products are in your inventory yet.'
+					: 'No products match your search.'
+			)
+		);
+		return;
+	}
+
+	matchingProducts.forEach((product) => {
+		const row = document.createElement('tr');
+		const name = document.createElement('th');
+		name.scope = 'row';
+		name.textContent = product.name;
+		const category = document.createElement('td');
+		category.textContent = product.collection === 'special' ? 'Special products' : 'Stickers';
+		const stock = document.createElement('td');
+		stock.className = 'inventory-stock-count';
+		stock.textContent = String(product.stock);
+		const statusCell = document.createElement('td');
+		const status = document.createElement('span');
+		const isAvailable = product.available && product.stock > 0;
+		status.className = `availability-badge ${isAvailable ? 'is-available' : 'is-unavailable'}`;
+		status.textContent = isAvailable
+			? 'Available'
+			: product.available
+				? 'Out of stock'
+				: 'Not available';
+		statusCell.append(status);
+		row.append(name, category, stock, statusCell);
+		inventoryTableBody.append(row);
+	});
 }
 
 function formatCurrency(amount) {
@@ -174,12 +262,7 @@ function createOrderCard(order) {
 	updateButton.addEventListener('click', () => {
 		updateOrderStatus(order, statusSelect.value, updateButton);
 	});
-	const removeButton = document.createElement('button');
-	removeButton.className = 'order-control-button remove-order';
-	removeButton.type = 'button';
-	removeButton.textContent = 'Remove order';
-	removeButton.addEventListener('click', () => removeOrder(order));
-	controls.append(statusSelect, updateButton, removeButton);
+	controls.append(statusSelect, updateButton);
 
 	card.append(header, customer, fulfillment, itemList);
 	if (order.notes) {
@@ -227,23 +310,19 @@ async function updateOrderStatus(order, status, button) {
 		});
 		order.status = result.status;
 		renderOrders();
+		try {
+			await refreshProducts();
+		} catch (error) {
+			showOrdersNotice(
+				`Order status saved, but inventory could not be refreshed: ${error.message}`,
+				true
+			);
+			return;
+		}
 		showOrdersNotice(`Order ${order.id} marked ${result.status.toLowerCase()}.`);
 	} catch (error) {
 		showOrdersNotice(error.message, true);
 		button.disabled = false;
-	}
-}
-
-async function removeOrder(order) {
-	if (!window.confirm(`Permanently remove order ${order.id} for ${order.customer.name}?`)) return;
-	try {
-		await requestJson(`/api/admin/orders/${encodeURIComponent(order.id)}`, { method: 'DELETE' });
-		const index = orders.findIndex((item) => item.id === order.id);
-		if (index !== -1) orders.splice(index, 1);
-		renderOrders();
-		showOrdersNotice(`Order ${order.id} was removed.`);
-	} catch (error) {
-		showOrdersNotice(error.message, true);
 	}
 }
 
@@ -254,6 +333,7 @@ function selectDashboardView(view) {
 		button.setAttribute('aria-pressed', String(isSelected));
 	});
 	document.querySelector('#products-view').hidden = view !== 'products';
+	document.querySelector('#inventory-view').hidden = view !== 'inventory';
 	document.querySelector('#orders-view').hidden = view !== 'orders';
 }
 
@@ -308,7 +388,7 @@ function createProductCard(product) {
 		maximumFractionDigits: 2
 	}).format(product.price)}`;
 	const stock = document.createElement('span');
-	stock.textContent = `Stock ${product.stock}`;
+	stock.textContent = `Available stock: ${product.stock}`;
 	meta.append(price, stock);
 
 	const actions = document.createElement('div');
@@ -343,10 +423,12 @@ function renderProducts() {
 		shownProducts.forEach((product) => productList.append(createProductCard(product)));
 	}
 	updateSummary();
+	renderInventory();
 }
 
 function beginEdit(product) {
 	editingProductId = product.id;
+	stockFieldEdited = false;
 	fields.name.value = product.name;
 	fields.collection.value = product.collection;
 	fields.price.value = String(product.price);
@@ -369,6 +451,7 @@ function beginEdit(product) {
 
 function resetForm() {
 	editingProductId = null;
+	stockFieldEdited = false;
 	productForm.reset();
 	fields.available.checked = true;
 	fields.discount.value = '0';
@@ -404,6 +487,7 @@ productForm.addEventListener('submit', async (event) => {
 	try {
 		const productData = readForm();
 		const isEditing = editingProductId !== null;
+		if (isEditing && !stockFieldEdited) delete productData.stock;
 		const result = await requestJson(
 			isEditing ? `/api/admin/products/${encodeURIComponent(editingProductId)}` : '/api/admin/products',
 			{
@@ -439,24 +523,40 @@ async function removeProduct(product) {
 }
 
 cancelButton.addEventListener('click', resetForm);
+fields.stock.addEventListener('input', () => {
+	stockFieldEdited = true;
+});
 searchInput.addEventListener('input', renderProducts);
+inventorySearch.addEventListener('input', renderInventory);
 ordersSearch.addEventListener('input', renderOrders);
 orderStatusFilter.addEventListener('change', renderOrders);
+window.addEventListener('focus', () => {
+	refreshProducts().catch((error) => {
+		showNotice(`Unable to refresh inventory: ${error.message}`, true);
+	});
+});
+window.setInterval(() => {
+	if (document.visibilityState !== 'visible') return;
+	refreshProducts().catch((error) => {
+		document.querySelector('#inventory-result').textContent =
+			`Stock may be out of date: ${error.message}`;
+	});
+}, 5000);
 document.querySelectorAll('[data-dashboard-view]').forEach((button) => {
 	button.addEventListener('click', () => selectDashboardView(button.dataset.dashboardView));
 });
 
-requestJson('/api/admin/products')
-	.then((items) => {
-		products.push(...items);
-		renderProducts();
-	})
+refreshProducts()
 	.catch((error) => {
 		productList.replaceChildren();
 		const emptyState = document.createElement('p');
 		emptyState.className = 'empty-state';
 		emptyState.textContent = `Unable to load products: ${error.message}`;
 		productList.append(emptyState);
+		inventoryTableBody.replaceChildren(
+			inventoryMessageRow(`Unable to load inventory: ${error.message}`)
+		);
+		document.querySelector('#inventory-result').textContent = '';
 	});
 
 requestJson('/api/admin/orders')

@@ -157,37 +157,41 @@ def create_app(test_config=None):
             return jsonify(error="Choose Pending, Cancelled, or Completed."), 400
 
         connection = get_database()
-        if connection.execute(
-            "SELECT 1 FROM orders WHERE order_id = ?", (order_id,)
-        ).fetchone() is None:
-            return jsonify(error="Order not found."), 404
-        try:
-            with connection:
-                connection.execute(
-                    "UPDATE orders SET status = ? WHERE order_id = ?",
-                    (status, order_id),
-                )
-                export_orders(connection, Path(app.config["ORDERS_FILE"]))
-        except OSError:
-            current_app.logger.exception("Unable to save order archive.")
-            return jsonify(error="The order update could not be saved to orders.json."), 500
-        return jsonify(id=order_id, status=status)
+        with connection:
+            connection.execute("BEGIN IMMEDIATE")
+            order = connection.execute(
+                "SELECT status FROM orders WHERE order_id = ?", (order_id,)
+            ).fetchone()
+            if order is None:
+                return jsonify(error="Order not found."), 404
 
-    @app.delete("/api/admin/orders/<order_id>")
-    def admin_delete_order(order_id):
-        connection = get_database()
-        if connection.execute(
-            "SELECT 1 FROM orders WHERE order_id = ?", (order_id,)
-        ).fetchone() is None:
-            return jsonify(error="Order not found."), 404
-        try:
-            with connection:
-                connection.execute("DELETE FROM orders WHERE order_id = ?", (order_id,))
-                export_orders(connection, Path(app.config["ORDERS_FILE"]))
-        except OSError:
-            current_app.logger.exception("Unable to save order archive.")
-            return jsonify(error="The order could not be removed from orders.json."), 500
-        return jsonify(deleted=order_id)
+            previous_status = order["status"]
+            stock_delta = 0
+            if previous_status != "Cancelled" and status == "Cancelled":
+                stock_delta = 1
+            elif previous_status == "Cancelled" and status != "Cancelled":
+                stock_delta = -1
+
+            if stock_delta:
+                items = connection.execute(
+                    """SELECT product_id, quantity FROM order_items
+                       WHERE order_id = ?""",
+                    (order_id,),
+                ).fetchall()
+                inventory_error = update_inventory(
+                    connection,
+                    items,
+                    stock_delta,
+                )
+                if inventory_error:
+                    return jsonify(error=inventory_error), 409
+
+            connection.execute(
+                "UPDATE orders SET status = ? WHERE order_id = ?",
+                (status, order_id),
+            )
+        sync_inventory_files(connection, app.config)
+        return jsonify(id=order_id, status=status)
 
     @app.post("/api/admin/products")
     def admin_add_product():
@@ -220,27 +224,37 @@ def create_app(test_config=None):
     @app.patch("/api/admin/products/<product_id>")
     def admin_update_product(product_id):
         data = request.get_json()
-        product, error = validate_product(data)
-        if error:
-            return jsonify(error=error), 400
-
         connection = get_database()
-        if connection.execute(
-            "SELECT 1 FROM products WHERE product_id = ?", (product_id,)
-        ).fetchone() is None:
-            return jsonify(error="Product not found."), 404
-        product["id"] = product_id
         products_file = Path(app.config["PRODUCTS_FILE"])
-        products = read_products_file(products_file)
-        for index, current in enumerate(products):
-            if current.get("id") == product_id:
-                products[index] = product
-                break
-        else:
-            return jsonify(error="Product not found in products.json."), 404
-
         try:
             with connection:
+                connection.execute("BEGIN IMMEDIATE")
+                if isinstance(data, dict) and "stock" not in data:
+                    existing_product = connection.execute(
+                        "SELECT stock FROM products WHERE product_id = ?",
+                        (product_id,),
+                    ).fetchone()
+                    if existing_product is None:
+                        return jsonify(error="Product not found."), 404
+                    data = {**data, "stock": existing_product["stock"]}
+
+                product, error = validate_product(data)
+                if error:
+                    return jsonify(error=error), 400
+
+                if connection.execute(
+                    "SELECT 1 FROM products WHERE product_id = ?", (product_id,)
+                ).fetchone() is None:
+                    return jsonify(error="Product not found."), 404
+                product["id"] = product_id
+                products = read_products_file(products_file)
+                for index, current in enumerate(products):
+                    if current.get("id") == product_id:
+                        products[index] = product
+                        break
+                else:
+                    return jsonify(error="Product not found in products.json."), 404
+
                 upsert_product(connection, product)
                 write_products_file(products_file, products)
         except OSError:
@@ -313,45 +327,76 @@ def create_app(test_config=None):
         if not isinstance(items, list) or not items:
             return jsonify(error="Add at least one product to your order."), 400
 
-        clean_items = []
-        seen_product_ids = set()
-        connection = get_database()
-        for item in items:
-            if not isinstance(item, dict):
-                return jsonify(error="Each order item must be an object."), 400
-            product_id = item.get("productId")
-            quantity = item.get("quantity")
-            if not isinstance(product_id, str) or not isinstance(quantity, int) or isinstance(quantity, bool) or quantity < 1:
-                return jsonify(error="Each item needs a product ID and a positive whole-number quantity."), 400
-            if product_id in seen_product_ids:
-                return jsonify(error="Each product can only appear once in the order."), 400
-            seen_product_ids.add(product_id)
-            product = connection.execute(
-                "SELECT product_id, name, price, stock, available FROM products WHERE product_id = ?",
-                (product_id,),
-            ).fetchone()
-            if product is None or not product["available"]:
-                return jsonify(error="One or more selected products are unavailable. Refresh the shop and try again."), 400
-            if quantity > product["stock"]:
-                return jsonify(error=f"Only {product['stock']} of {product['name']} are currently in stock."), 400
-            clean_items.append(
-                {
-                    "productId": product["product_id"],
-                    "productName": product["name"],
-                    "unitPrice": product["price"],
-                    "quantity": quantity,
-                    "lineTotal": round(product["price"] * quantity, 2),
-                }
-            )
-
-        total = round(sum(item["lineTotal"] for item in clean_items), 2)
-        order_id = f"PP-{secrets.token_hex(4).upper()}"
-        created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         notes = data.get("notes", "")
         if not isinstance(notes, str):
             return jsonify(error="Order notes must be text."), 400
+
+        clean_items = []
+        seen_product_ids = set()
+        connection = get_database()
         try:
             with connection:
+                connection.execute("BEGIN IMMEDIATE")
+                for item in items:
+                    if not isinstance(item, dict):
+                        return jsonify(error="Each order item must be an object."), 400
+                    product_id = item.get("productId")
+                    quantity = item.get("quantity")
+                    if (
+                        not isinstance(product_id, str)
+                        or not isinstance(quantity, int)
+                        or isinstance(quantity, bool)
+                        or quantity < 1
+                    ):
+                        return jsonify(
+                            error="Each item needs a product ID and a positive whole-number quantity."
+                        ), 400
+                    if product_id in seen_product_ids:
+                        return jsonify(
+                            error="Each product can only appear once in the order."
+                        ), 400
+                    seen_product_ids.add(product_id)
+                    product = connection.execute(
+                        """SELECT product_id, name, price, stock, available
+                           FROM products WHERE product_id = ?""",
+                        (product_id,),
+                    ).fetchone()
+                    if product is None or not product["available"]:
+                        return jsonify(
+                            error=(
+                                "One or more selected products are unavailable. "
+                                "Refresh the shop and try again."
+                            )
+                        ), 400
+                    if quantity > product["stock"]:
+                        return jsonify(
+                            error=(
+                                f"Only {product['stock']} of {product['name']} "
+                                "are currently in stock."
+                            )
+                        ), 400
+                    clean_items.append(
+                        {
+                            "productId": product["product_id"],
+                            "productName": product["name"],
+                            "unitPrice": product["price"],
+                            "quantity": quantity,
+                            "stockRemaining": product["stock"] - quantity,
+                            "lineTotal": round(product["price"] * quantity, 2),
+                        }
+                    )
+
+                inventory_error = update_inventory(
+                    connection,
+                    clean_items,
+                    -1,
+                )
+                if inventory_error:
+                    return jsonify(error=inventory_error), 409
+
+                total = round(sum(item["lineTotal"] for item in clean_items), 2)
+                order_id = f"PP-{secrets.token_hex(4).upper()}"
+                created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
                 connection.execute(
                     """INSERT INTO orders (
                            order_id, customer_name, contact, fulfillment, pickup_campus,
@@ -389,7 +434,7 @@ def create_app(test_config=None):
                         for item in clean_items
                     ],
                 )
-                export_orders(connection, Path(app.config["ORDERS_FILE"]))
+            sync_inventory_files(connection, app.config)
         except sqlite3.IntegrityError:
             return jsonify(error="This order could not be saved. Please try again."), 409
 
@@ -403,6 +448,7 @@ def create_app(test_config=None):
                         "name": item["productName"],
                         "price": item["unitPrice"],
                         "quantity": item["quantity"],
+                        "stockRemaining": item["stockRemaining"],
                     }
                     for item in clean_items
                 ],
@@ -568,6 +614,76 @@ def write_products_file(products_file, products):
             temporary_path.unlink()
 
 
+def update_inventory(connection, items, stock_delta):
+    quantities = {}
+    for item in items:
+        item_keys = item.keys()
+        product_id = (
+            item["productId"] if "productId" in item_keys else item["product_id"]
+        )
+        if product_id is not None:
+            quantities[product_id] = quantities.get(product_id, 0) + item["quantity"]
+
+    updates = []
+    for product_id, quantity in quantities.items():
+        product = connection.execute(
+            """SELECT stock, available, name FROM products
+               WHERE product_id = ?""",
+            (product_id,),
+        ).fetchone()
+        if product is None:
+            if stock_delta < 0:
+                return "One or more products in this order are no longer available."
+            continue
+        if stock_delta < 0 and not product["available"]:
+            return f"{product['name']} is no longer available to order."
+        new_stock = product["stock"] + stock_delta * quantity
+        if new_stock < 0:
+            return (
+                f"Only {product['stock']} of {product['name']} remain in stock; "
+                f"this order needs {quantity}."
+            )
+        if new_stock > 1_000_000:
+            return f"The stock for {product['name']} exceeds the supported limit."
+        updates.append((product_id, new_stock))
+
+    for product_id, new_stock in updates:
+        connection.execute(
+            "UPDATE products SET stock = ? WHERE product_id = ?",
+            (new_stock, product_id),
+        )
+    return None
+
+
+def sync_inventory_files(connection, config):
+    """Refresh JSON mirrors after the authoritative SQLite transaction commits."""
+    try:
+        with connection:
+            connection.execute("BEGIN IMMEDIATE")
+            products_file = Path(config["PRODUCTS_FILE"])
+            products = read_products_file(products_file)
+            stocks = {
+                row["product_id"]: row["stock"]
+                for row in connection.execute("SELECT product_id, stock FROM products")
+            }
+            for product in products:
+                product_id = product.get("id")
+                if product_id in stocks:
+                    product["stock"] = stocks[product_id]
+            write_products_file(products_file, products)
+    except OSError:
+        current_app.logger.exception(
+            "SQLite inventory was saved, but products.json could not be refreshed."
+        )
+
+    try:
+        export_orders(connection, Path(config["ORDERS_FILE"]))
+    except OSError:
+        current_app.logger.exception(
+            "SQLite order data was saved, but orders.json could not be refreshed."
+        )
+
+
 def upsert_product(connection, product):
     connection.execute(
         """INSERT INTO products (
@@ -675,6 +791,7 @@ def seed_products(connection, products_file):
     if not isinstance(products, list):
         raise ValueError("products.json must contain a JSON array.")
 
+    catalog_changed = False
     for product in products:
         if not isinstance(product, dict):
             raise ValueError("Every products.json entry must be an object.")
@@ -692,7 +809,6 @@ def seed_products(connection, products_file):
                    alt = excluded.alt,
                    collection = excluded.collection,
                    price = excluded.price,
-                   stock = excluded.stock,
                    available = excluded.available,
                    original_price = excluded.original_price,
                    discount = excluded.discount,
@@ -715,6 +831,15 @@ def seed_products(connection, products_file):
                 int(product.get("comingSoon", False)),
             ),
         )
+        stored_stock = connection.execute(
+            "SELECT stock FROM products WHERE product_id = ?",
+            (product["id"],),
+        ).fetchone()["stock"]
+        if product["stock"] != stored_stock:
+            product["stock"] = stored_stock
+            catalog_changed = True
+    if catalog_changed:
+        write_products_file(products_file, products)
 
 
 def import_existing_orders(connection, orders_file):
